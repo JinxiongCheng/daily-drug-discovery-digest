@@ -89,3 +89,4 @@
 | 2026-11-26 | 周四·模型可靠性 | Beyond Random Splits: Evaluating Drug-Target Affinity Models Under Chemically and Biologically Motivated Distribution Shifts | arXiv:2610.03456(NeurIPS 2026) | https://arxiv.org/abs/2610.03456 |
 | 2026-11-27 | 周五·微流控/实验平台与AI结合 | Deep learning unlocks label-free viability assessment of cancer spheroids in microfluidics | 10.1039/D4LC00197D | https://doi.org/10.1039/D4LC00197D |
 | 2026-11-28 | 周六·经典必读 | Neural Message Passing for Quantum Chemistry | arXiv:1704.01212(ICML 2017, PMLR v70) | https://arxiv.org/abs/1704.01212 |
+| 2026-11-29 | 周日·反面教材 | Artificial intelligence in drug discovery — what it is, where we stand and the path forward | 10.1038/s41573-026-01496-2 | https://doi.org/10.1038/s41573-026-01496-2 |
