@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-01 · 分子表征与性质预测</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-01 · 周二</p>
+  <h1>分子表征与性质预测</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Uni-Mol2: Exploring Molecular Pretraining Model at Scale</h3>
+<p class="meta">
+  Xiaohong Ji, Zhen Wang, Zhifeng Gao, Hang Zheng, Linfeng Zhang, Guolin Ke, Weinan E(DP Technology / AI for Science Institute / 北京大学) · arXiv:2406.14969,NeurIPS 2024(DOI 10.52202/079017-1489)<br>
+  <a href="https://arxiv.org/abs/2406.14969" target="_blank" rel="noopener">arxiv.org/abs/2406.14969</a>
+</p>
+
+<p>分子性质预测的预训练模型和语言模型一样服从幂律scaling law——模型参数、预训练数据量、算力同时放大,下游误差可预测地下降。</p>
+
+<p><strong>方法</strong>:在原版Uni-Mol(3D构象+SE(3)不变的原子对距离表征+transformer)基础上扩成"两轨transformer",同时整合原子级、2D图级、3D几何级三种特征。预训练数据合并ZINC15、ChEMBL、一个商业化合物库和ZINC20,约8.84亿个分子、7370万个Murcko scaffold,用RDKit ETKDG生成构象后MMFF力场优化(这一步我没能在原文里核实到,是二级来源信息,存疑)。预训练任务是掩码token预测+坐标去噪,不需要任何实验标签。模型从8400万到11亿参数做了多档扫描,拟合验证损失和模型大小/数据量/算力的幂律关系。</p>
+
+<p><strong>关键数字</strong>:11亿参数模型在QM9上比此前最好方法平均提升约<strong>27%</strong>(MAE);在COMPAS-1D上,带原子/键特征的版本提升约<strong>14%</strong>,不带这两个特征的版本只提升约<strong>4%</strong>。</p>
+
+<p><strong>最大方法学弱点</strong>:scaling law是在QM9、COMPAS-1D这类DFT计算出的量子化学性质上拟合的——这些标签数值光滑、没有实验噪声,天然适合"越大越准"。但11月17日这个方向推过的benchmark论文已经证明,同一套"更大模型"配方在真实ADMET/活性预测(有实验噪声、assay间批次差异)上不成立,模型-任务-验证方式的匹配比规模本身更重要。Uni-Mol2没有在真实药物性质数据上检验scaling law是否还成立,读者容易把"QM9上的幂律"直接外推成"分子性质预测全面遵循scaling law"。</p>
+
+<p><strong>接口</strong>:没有直接接口。但它的训练配方——用计算生成的"免费"构象做大规模自监督预训练,再实测scaling是否成立——这套方法论可以借来思考细胞图像自监督预训练(比如上周读的Cell-DINO、CWA-MSN)要不要、能不能走同一条"烧规模换性能"的路。</p>
+
+<p><strong>谁在做</strong>:工业界主力是DP Technology(Uni-Mol系列)、Microsoft Research AI4Science(Graphormer/Transformer-M)、Meta FAIR;学界代表是MIT(Tommi Jaakkola组,等变扩散模型方向)。做3D分子表征+性质预测这条具体赛道,也是Genesis Therapeutics、Entos这类公司的核心技术路线。</p>
+
+<h2>五分钟判断题(换域)</h2>
+
+<div class="question-box">
+  <p>Uni-Mol2这套"大规模自监督预训练+scaling law"配方成立,前提是构象数据能几乎零成本、无限放大地生成——RDKit批量产出8.84亿分子的构象不花一分钱实验经费。如果把这套配方搬到你自己的数据(单细胞相差图像/微流控迁移轨迹/PGCC形态筛选)上,第一个会崩掉的假设是什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<p class="notice">今天没能在近7天窗口(11月24日-12月1日)内核实到一条有扎实数字、真能验证AI含量的新发生药物研发事件。搜到的几条——Isomorphic Labs 50亿美元融资(11月17日)、Recursion与FDA就REC-4881 III期试验设计达成一致(11月18日)、CG Oncology PIVOT-006 III期结果(11月16日)——发生时间都超出7天窗口,而且前几天的推送已经用过。换成"历史上的今天"事件,这是替代。</p>
+
+<p><strong>事件</strong>:12月1日是世界艾滋病日,1988年由WHO首次设立。药物研发史上这一天适合挂钩HIV抗病毒药的两次突破:1987年FDA批准首个抗逆转录病毒药AZT(zidovudine)——1964年就被Jerome Horowitz合成出来做抗癌药,二十年后才在HIV上找到用途,单药疗效有限;1995年FDA批准首个蛋白酶抑制剂saquinavir(Invirase),这款药是基于HIV蛋白酶晶体结构做的理性药物设计(structure-based drug design)。saquinavir和其他蛋白酶抑制剂与逆转录酶抑制剂联用,催生了HAART联合疗法,把AIDS死亡率打下来。</p>
+
+<p><strong>AI含量</strong>:零,这整段发生在深度学习出现之前。拿出来对照的价值在于:structure-based drug design在1990年代已经证明"用计算+结构信息设计药物"这条路径可行,蛋白酶抑制剂是教科书案例。今天AI药物设计公司(Isomorphic、Insilico等)讲的故事,本质上是同一条路径换了计算工具——从晶体学家手工对接到神经网络预测结合。历史对照提醒:从"设计出候选分子"到"saquinavir真正显著改变AIDS死亡率",中间差的是联合疗法这一步概念突破,不是单靠分子设计更准就够。AI药物设计现在同样卡在"分子设计准确"到"临床获益"之间的那段距离。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>

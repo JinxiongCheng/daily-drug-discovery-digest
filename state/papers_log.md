@@ -91,3 +91,4 @@
 | 2026-11-28 | 周六·经典必读 | Neural Message Passing for Quantum Chemistry | arXiv:1704.01212(ICML 2017, PMLR v70) | https://arxiv.org/abs/1704.01212 |
 | 2026-11-29 | 周日·反面教材 | Artificial intelligence in drug discovery — what it is, where we stand and the path forward | 10.1038/s41573-026-01496-2 | https://doi.org/10.1038/s41573-026-01496-2 |
 | 2026-11-30 | 周一·表型组学与图像表征学习 | Efficient Cell Painting Image Representation Learning via Cross-Well Aligned Masked Siamese Network | arXiv:2509.19896(ICLR 2026投稿) | https://arxiv.org/abs/2509.19896 |
+| 2026-12-01 | 周二·分子表征与性质预测 | Uni-Mol2: Exploring Molecular Pretraining Model at Scale | arXiv:2406.14969(NeurIPS 2024) | https://arxiv.org/abs/2406.14969 |
