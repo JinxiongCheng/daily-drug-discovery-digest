@@ -92,3 +92,4 @@
 | 2026-11-29 | 周日·反面教材 | Artificial intelligence in drug discovery — what it is, where we stand and the path forward | 10.1038/s41573-026-01496-2 | https://doi.org/10.1038/s41573-026-01496-2 |
 | 2026-11-30 | 周一·表型组学与图像表征学习 | Efficient Cell Painting Image Representation Learning via Cross-Well Aligned Masked Siamese Network | arXiv:2509.19896(ICLR 2026投稿) | https://arxiv.org/abs/2509.19896 |
 | 2026-12-01 | 周二·分子表征与性质预测 | Uni-Mol2: Exploring Molecular Pretraining Model at Scale | arXiv:2406.14969(NeurIPS 2024) | https://arxiv.org/abs/2406.14969 |
+| 2026-12-02 | 周三·单细胞与扰动生物学 | Combinatorial prediction of therapeutic perturbations using causally-inspired neural networks（PDGrapher） | 10.1038/s41551-025-01481-x / bioRxiv 10.1101/2024.01.03.573985 | https://doi.org/10.1038/s41551-025-01481-x |
