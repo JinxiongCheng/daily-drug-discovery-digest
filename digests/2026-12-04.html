@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-04 · 微流控/实验平台与AI结合</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-04 · 周五</p>
+  <h1>微流控/实验平台与AI结合</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Machine learning-driven single-cell phenotyping in size-controlled microenvironments via parallel deterministic droplet microfluidics</h3>
+<p class="meta">
+  Sangmin Lee, Steven O'Donnell, Zhangli Peng, Jae-Won Shin(University of Illinois at Chicago)· Lab on a Chip(2026)26(8):2554 · DOI:10.1039/D5LC00839E<br>
+  <a href="https://pubs.rsc.org/en/content/articlelanding/2026/lc/d5lc00839e" target="_blank" rel="noopener">pubs.rsc.org/.../d5lc00839e</a>
+</p>
+
+<p>用并行、确定性的液滴微流控,从同一股前体液流里一步做出两种尺寸的微凝胶并把单细胞逐一封装进去,再用机器学习读细胞的3D形态/细胞骨架特征,反过来预测这个细胞处在哪种尺寸的微环境里。</p>
+
+<p><strong>方法</strong>:用并行流动聚焦(flow-focusing)配合细胞选择性凝胶化,从单一前体流同时生成两种尺寸的微凝胶(小<strong>21.7 μm</strong>、大<strong>41.6 μm</strong>),实现单细胞的确定性包裹(每个凝胶恰好一个细胞,而不是泊松分布式的随机占位)。包裹后在不同时间点对细胞做3D成像,提取形态学和细胞骨架特征,训练一个分类器,输入特征、输出"这个细胞在小凝胶还是大凝胶里"的判断。</p>
+
+<p><strong>关键数字</strong>:分类准确率报告为<strong>78%–85%</strong>,两种尺寸各约<strong>37–40个</strong>细胞/时间点。这是二分类任务,随机水平是50%,所以这个准确率在量级上明显高于瞎猜。(说明:沙箱网络拦了RSC正文和PMC镜像,这个数字来自搜索引擎对摘要/支持材料的二次转述,不是我直接读到原文表格核对的,存在被归并或四舍五入的风险,小数位不保证准确,但"二分类、远高于50%"这个量级关系我比较确信。)</p>
+
+<p><strong>最大方法学弱点</strong>:小凝胶和大凝胶是不是在同一批次、同一张芯片上同时做出来的,决定了这个分类器学到的是"细胞对尺寸的真实生物学响应"还是"两种实验条件之间不可控的批次差异"(染色批次、芯片区域、成像时序都可能和凝胶尺寸混在一起)。论文强调"同一前体流并行生成"正是为了压低这个风险,但n只有37–40个细胞/条件,外加这是个二分类问题而不是对连续尺寸梯度的回归,所以"phenotype能预测confinement"这个结论目前只验证了两个离散、相差近一倍的尺寸之间能分开,没验证更精细的尺寸梯度下这个关系是否还线性或单调。</p>
+
+<p><strong>接口</strong>:有直接接口。这个"单细胞确定性包裹+形态特征分类器判断微环境"的思路,和我做PGCC形态筛选、微流控迁移轨迹分型是同一类问题——我现在也是从形态学特征去反推细胞所处的物理/化学环境或细胞状态,这篇的分类器设计和批次控制思路可以直接参考。</p>
+
+<p><strong>谁在做</strong>:学界这个方向主要是把微流控做液滴/封装的工程组(如这篇的Shin/Peng组,UIC)和做细胞力学、细胞外基质工程的组(如宾大Discher组一脉的思路)交叉;工业界还没看到专门做"液滴包裹+表型机器学习"产品化的公司,比较接近的是10x Genomics、Mission Bio这类单细胞液滴平台公司,但它们目前主攻组学读出,不是形态表型。</p>
+
+<h2>五分钟判断题(数字体检)</h2>
+
+<div class="question-box">
+  <p>论文报的分类准确率是78%–85%,任务是二分类(细胞在小凝胶还是大凝胶里),随机水平是50%。给定每类只有37–40个细胞的样本量,你估计这个准确率和随机水平之间的差距,在统计上站得住吗?站得住的话大概需要多大的效应量,站不住的话问题出在哪?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<p><strong>事件</strong>:Genesis Molecular AI(原名Genesis Therapeutics,AI小分子药物发现平台GEMS)于<strong>2026年12月2日</strong>宣布扩大与Gilead的合作,新增两个靶点,使合作靶点总数达到<strong>5个</strong>。此次扩展Genesis获<strong>2500万美元</strong>首付款,叠加后续里程碑付款,全部5个靶点的里程碑总额上限达<strong>13亿美元</strong>,外加销售分成。这次扩展建立在双方2024年9月签订的原始合作(3个靶点、3500万美元首付)基础上。目前为止,原合作里没有任何一个靶点进入IND或临床阶段——这仍然停留在早期发现/preclinical阶段的合作。</p>
+
+<p><strong>AI含量</strong>:名义上很高——GEMS平台的核心卖点就是用基础模型和AI agent做分子生成、性质预测和结构预测,这次合作的全部标的物就是"AI能不能设计出好分子"。但这条新闻本身只是一笔商业合作扩大,不是任何实验或临床结果的披露。两年前的原始合作至今没有一个靶点走到IND,所以这次扩展说明的是Gilead对这个平台"还愿意加码下注",不等于这个平台已经证明了自己能把AI设计的分子送进临床。钱在流动,不代表结果已经出来。</p>
+
+<p><strong>历史对照</strong>:这个模式像上世纪90年代末基因组学平台热潮里的Millennium Pharmaceuticals类合作——制药巨头为"platform"本身的承诺签大额首付+里程碑合同,平台公司靠这些合作收入滚动扩张,但多数具体项目最终没能产出上市药物,真正的产出率要在多年后才看得清楚。AI小分子设计平台现在走的基本是同一条路径:靠平台叙事拿到持续的合作收入,临床验证滞后好几年才会追上来。(这个历史类比里"多数项目未能上市"是该时期普遍被引用的定性结论,具体项目个数和比例我没能逐一核实,只讲模式,不讲数字。)</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
