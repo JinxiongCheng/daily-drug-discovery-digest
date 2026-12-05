@@ -95,3 +95,4 @@
 | 2026-12-02 | 周三·单细胞与扰动生物学 | Combinatorial prediction of therapeutic perturbations using causally-inspired neural networks（PDGrapher） | 10.1038/s41551-025-01481-x / bioRxiv 10.1101/2024.01.03.573985 | https://doi.org/10.1038/s41551-025-01481-x |
 | 2026-12-03 | 周四·模型可靠性 | Achieving well-informed decision-making in drug discovery: a comprehensive calibration study using neural network-based structure-activity models | 10.1186/s13321-025-00964-y / arXiv:2407.14185 | https://doi.org/10.1186/s13321-025-00964-y |
 | 2026-12-04 | 周五·微流控/实验平台与AI结合 | Machine learning-driven single-cell phenotyping in size-controlled microenvironments via parallel deterministic droplet microfluidics | 10.1039/D5LC00839E | https://pubs.rsc.org/en/content/articlelanding/2026/lc/d5lc00839e |
+| 2026-12-05 | 周六·经典必读 | Drug development: Raise standards for preclinical cancer research | 10.1038/483531a | https://doi.org/10.1038/483531a |
