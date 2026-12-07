@@ -97,3 +97,4 @@
 | 2026-12-04 | 周五·微流控/实验平台与AI结合 | Machine learning-driven single-cell phenotyping in size-controlled microenvironments via parallel deterministic droplet microfluidics | 10.1039/D5LC00839E | https://pubs.rsc.org/en/content/articlelanding/2026/lc/d5lc00839e |
 | 2026-12-05 | 周六·经典必读 | Drug development: Raise standards for preclinical cancer research | 10.1038/483531a | https://doi.org/10.1038/483531a |
 | 2026-12-06 | 周日·反面教材 | Zero-shot evaluation reveals limitations of single-cell foundation models | 10.1186/s13059-025-03574-x | https://doi.org/10.1186/s13059-025-03574-x |
+| 2026-12-07 | 周一·表型组学与图像表征学习 | MorphoHELM: A Comprehensive Benchmark for Evaluating Representations for Microscopy-Based Morphology Assays | Preprint (Microsoft Research New England) | https://github.com/microsoft/MorphoHELM |

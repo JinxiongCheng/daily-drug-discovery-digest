@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-07 · 表型组学与图像表征学习</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-07 · 周一</p>
+  <h1>表型组学与图像表征学习</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>MorphoHELM: A Comprehensive Benchmark for Evaluating Representations for Microscopy-Based Morphology Assays</h3>
+<p class="meta">
+  Emre Hayir, Lorin Crawford, Alex X. Lu · Microsoft Research New England · Preprint (2026)<br>
+  <a href="https://github.com/microsoft/MorphoHELM" target="_blank" rel="noopener">github.com/microsoft/MorphoHELM</a>
+</p>
+
+<p><strong>核心主张</strong>:统一了此前互相不兼容的多套 Cell Painting 表征评测标准后,没有一个深度学习模型能在所有任务和所有批次效应强度下全面超过经典手工特征 CellProfiler。</p>
+
+<p><strong>方法</strong>:三类生物学信号检索任务——MoA enrichment(给定一个化合物处理的图像,检索其他同 mechanism-of-action 化合物的图像)、gene pathway enrichment(给定 CRISPR 敲低某基因的图像,检索同通路/同复合物基因)、replicate retrieval consistency(kNN Recall@1 和 mAP,检索同一扰动的重复样本)。每个任务都在四级递增的批次效应严格度下测:No Restriction(NR,任意样本)、Not Same Batch(NSB)、Not Same Source(NSS,排除同机构/同数据来源)、Not Same Layout(NSL,排除同孔位)。被测方法:CellProfiler(手工特征)、ImageNet 预训练 ResNet101(含未训练基线)、DINOv2(ViT-B/14,CLS token 和 patch token 两种输出)、显微镜基础模型 OpenPhenom、SubCell,以及图像-化学结构多模态对比学习模型 CLOOME。所有方法统一走同一套后处理:platewise scaling + PCA 降维,再做 MAD(median absolute deviation)稳健标准化。数据来自 BBBC036 和 JUMP-CP(cpg-MoA / cpg-CRISPR / cpg-target2 / cpg-compound)。</p>
+
+<p><strong>关键数字</strong>:replicate retrieval 上 CellProfiler 全面领先——cpg-target2(301 个化合物靶点类别,随机基线 kNN Recall@1 = <strong>0.33%</strong>)上,No Restriction 下 CellProfiler Recall@1 = <strong>25.38%</strong>,DINOv2 CLS = <strong>20.33%</strong>,CLOOME = <strong>18.37%</strong>,未训练 ResNet 基线仅 <strong>3.56%</strong>;换到最严格的 Not Same Layout,CellProfiler 掉到 <strong>5.04%</strong>,DINOv2 CLS 掉到 <strong>5.07%</strong>,两者几乎追平。但 MoA enrichment 上结论反过来:BBBC036 上 No Restriction 下 Fraction Significant,DINOv2 CLS = <strong>0.095</strong>,ResNet = <strong>0.089</strong>,CellProfiler = <strong>0.084</strong>,自然图像基础模型占优。Gene pathway enrichment(cpg-CRISPR,Geometric Mean OR)上 CLOOME = <strong>13.01</strong> 和 CellProfiler = <strong>12.86</strong> 并列最优。</p>
+
+<p><strong>最大方法学弱点</strong>:论文自己承认,统一施加的 platewise scaling+PCA+MAD robustize 后处理流程"disproportionately benefits CellProfiler features"——对高维、冗余的 CellProfiler 特征收益不成比例地大。也就是说,全文最大的卖点结论(经典特征打平甚至打赢深度学习模型)本身是这套作者自选后处理管线的产物,换一种后处理,排名可能翻转。这是评测类论文最容易被忽视的自我指涉问题:评测结论被评测流程本身左右,而不是纯粹的表征质量差异。</p>
+
+<p><strong>和我的课题的接口</strong>:直接相关。以后在 PGCC 形态筛选或高内涵成像数据上选特征提取方式,这篇给了具体操作提示——不能默认"更大的基础模型更好",必须按任务类型(检索同处理重复 vs 识别同 MoA/同通路)分别测,而且必须先验证几种后处理管线对排名的影响再下结论,否则排名本身不可信。</p>
+
+<p><strong>谁在做</strong>:审计"Cell Painting 表征到底学到了什么"这条线,学界主要是 Microsoft Research New England 的 Alex Lu 组(本篇作者)、Broad Institute Imaging Platform(CellProfiler 原班人马,Anne Carpenter 组);工业界里 Recursion(OpenPhenom)、做图像-化学结构多模态对比学习的团队(CLOOME 一系)也在场。</p>
+
+<h2>五分钟判断题(先猜后看)</h2>
+
+<div class="question-box">
+  <p>cpg-target2 复制检索任务,301 个化合物靶点类别,kNN Recall@1 随机基线是 0.33%。No Restriction(最宽松)设定下,排名第一的方法——不是任何深度学习模型,而是经典手工特征 CellProfiler——达到了多少 Recall@1?换成最严格的 Not Same Layout(排除同孔位)设定,同一个 CellProfiler 又会跌到什么量级?给出两个数字的猜测。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Summit's ivonescimab beats Keytruda combo in global lung cancer trial</h3>
+<p class="meta">
+  FierceBiotech / BioPharma Dive 等多家报道 · 2026年11月30日公布
+</p>
+
+<p><strong>发生了什么</strong>:Summit Therapeutics 公布 HARMONi-3 三期临床(一线鳞状 NSCLC,603 名患者,1:1 随机)topline 数据。ivonescimab + 化疗 vs pembrolizumab(Keytruda)+ 化疗,主要终点 PFS 达标,中位 PFS 差异约 <strong>4.0 个月</strong>,HR = <strong>0.70</strong>(约降低 30% 进展或死亡风险)。总生存期(OS)尚未成熟,仅报告"favorable trend"。安全性上无新信号:治疗相关死亡 ivonescimab 组 <strong>5.1%(n=15)</strong>,pembrolizumab 组 <strong>4.1%(n=12)</strong>。非鳞状队列数据预计 2027 上半年公布。</p>
+
+<p><strong>AI 真实含量评估</strong>:基本为零。ivonescimab 是中国 Akeso 用传统双特异性抗体工程开发的 PD-1×VEGF 双抗,Summit 持有美国权利。这条新闻里没有任何 AI 发现或设计平台参与,走的是抗体工程和联合机制假设的常规路径——不要因为它是热门抗癌药进展就默认和 AI 有关。</p>
+
+<p><strong>历史对照</strong>:这不是第一次"PFS 先亮、OS 悬而未决"的组合疗法引发关注。贝伐珠单抗(bevacizumab)2008 年因 AVADO/E2100 等试验里的 PFS 获益被 FDA 加速批准用于转移性乳腺癌,但确证性试验未能证明 OS 获益或可接受的获益风险比,2011 年 FDA 撤销了这项适应症。同样是抗血管生成机制 + 化疗的组合,同样是 PFS 先行、OS 悬而未决。就在上个月(11月16日),FDA 刚以"缺乏 OS 获益"为由拒绝了同一个药物(ivonescimab)在 EGFR 突变 NSCLC 适应症上的申请。这次 HARMONi-3 是同一家公司、同一个药在另一个适应症上,PFS 数据亮眼但 OS 同样悬而未决——历史没有重复,但押着同一张牌。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
