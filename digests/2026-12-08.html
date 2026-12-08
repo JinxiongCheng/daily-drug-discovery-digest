@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-08 · 分子表征与性质预测</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-08 · 周二</p>
+  <h1>分子表征与性质预测</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>ChemBERTa-3: An Open Source Training Framework for Chemical Foundation Models</h3>
+<p class="meta">
+  R. Singh, A. A. Barsainyan, ... B. Ramsundar(17 位作者,DeepForest Sciences / DeepChem 团队)· <em>Digital Discovery</em>, 2026, 5, 662–685 · 2026年1月19日在线发表<br>
+  DOI: <a href="https://doi.org/10.1039/D5DD00348B" target="_blank" rel="noopener">10.1039/D5DD00348B</a> ·
+  代码/README: <a href="https://github.com/deepforestsci/chemberta3" target="_blank" rel="noopener">github.com/deepforestsci/chemberta3</a>
+</p>
+
+<p><strong>核心主张</strong>:把 ChemBERTa、MoLFormer 等多种化学语言模型的预训练、微调、评测流程统一进同一个开源框架(集成进 DeepChem),用同一套预处理和数据切分跑所有架构后发现,不同论文各自报告的分子基础模型分数互相之间并不能直接比较。</p>
+
+<p><strong>方法</strong>:框架用 Ray 做多 GPU/多机调度(AWS 集群 + 自建 HPC 集群都测过),在 ZINC20(<strong>14 亿</strong>个化合物,来自 310 个化合物库)上预训练 MoLFormer 架构(1.1B / 550M / 100M 三种参数规模)和 ChemBERTa-MLM 架构(100M / 10M 两种规模,掩码语言建模目标);Grover、InfoGraph、InfoMax3D 这几个基线因为算力限制只在 25 万分子的子集上预训练。下游用 DeepChem 自己的 scaffold split(80/10/10)在 BACE、BBBP、ClinTox、HIV、Tox21、SIDER、ESOL、Lipo、FreeSolv、Clearance 等 MoleculeNet 系任务上微调评测,大多数任务跑三次取平均,QM9 因为算力贵只跑了一次。</p>
+
+<p><strong>关键数字</strong>:具体的 ROC-AUC/RMSE 对比表只以图片形式出现在论文里,我没能拿到图里的精确数值,这一点我不编——能核实到的是文字里明确写的两条:ChemBERTa-MLM-100M(1 亿参数)在 BBBP 和 ClinTox 上的分数超过了 MoLFormer 原论文报告的 1.1B(11 亿参数)模型;框架作者自己复现的 c3-MoLFormer 在多个数据集上略逊于 MoLFormer 原论文分数。预训练数据从 25 万级扩到 14 亿级,下游性能提升存在但"收益递减且不稳定"。</p>
+
+<p><strong>最大方法学弱点</strong>:作者自己承认,他们复现的 MoLFormer(c3-MoLFormer)在多个任务上就是打不平原论文分数,一个可能原因是"MoLFormer 的 scaffold split 实现和 DeepChem 的 scaffold split 实现有明显差异"。这等于说:这篇论文最大的卖点——"统一框架让不同模型可比"——自己先撞上了同一模型在不同 split 实现下分数就对不上的事实。整个领域里"模型 A 的论文分数比模型 B 的论文分数高"这类跨论文比较,默认都可能建立在不兼容的 train/test 切分上,哪怕两边都自称用了"scaffold split"。</p>
+
+<p><strong>和我的课题的接口</strong>:没有。这是分子侧的语言模型训练/评测基础设施,和我做的细胞图像、迁移轨迹数据没有直接交集。</p>
+
+<p><strong>谁在做</strong>:学界开源基础设施这条线主要是 DeepChem/DeepForest Sciences(Bharath Ramsundar 组)在推;原始 MoLFormer 来自 IBM Research;工业界里 Recursion、Genesis Therapeutics、Iambic 等分子侧 AI 药发公司都在自建类似的内部基准框架,但很少开源到这个颗粒度。</p>
+
+<h2>五分钟判断题(换域)</h2>
+
+<div class="question-box">
+  <p>ChemBERTa-3 真正值钱的不是某个模型,是"一个框架里统一跑多种架构 + 统一 split 协议"这套基础设施思路。如果把这个思路搬到你评测细胞图像基础模型(DINOv2 / OpenPhenom / SubCell)上,分子的"scaffold split"在图像这边没有现成对应物——你会用什么作为切分单位(well?plate?donor?instrument?),这个选择第一个会让哪类图像基础模型的排名显得不公平?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>argenx 的 empasiprubart 三期头对头击败 IVIg,多灶性运动神经病</h3>
+<p class="meta">
+  BioPharma Dive / NeurologyLive / STAT 等多家报道 · 2026年12月2日公布topline
+</p>
+
+<p><strong>发生了什么</strong>:三期 EMPASSION 试验,<strong>154</strong> 名多灶性运动神经病(MMN)患者按 2:1 随机分配到 empasiprubart 或标准疗法 IVIg,双盲双模拟设计。主要终点是第 24 周最受累手的握力相对 IVIg 的非劣效性,达标。关键次要终点(握力 3 日滑动平均提升、MMN-RODS 功能量表、肌力和灵活性测试)全部优于 IVIg。安全性上提前退出的 3 人(empasiprubart 组 2 人,IVIg 组 1 人)。公司称将与监管机构沟通递交申请。</p>
+
+<p><strong>AI 真实含量评估</strong>:基本为零。empasiprubart 是靠传统抗体工程开发的补体 C2 抑制剂,这条新闻里没有任何 AI 发现或设计平台的痕迹。</p>
+
+<p><strong>历史对照</strong>:这是 argenx 第二次用同一套打法挑战 IVIg 的垄断地位——efgartigimod(Vyvgart)在 2021 年靠 ADAPT 试验把 FcRn 抑制剂送进重症肌无力一线,替代了部分 IVIg 用量;这次换成补体通路,目标换成 MMN。IVIg 在 MMN 里的标准地位本身建立在上世纪 90 年代几十人规模的小样本交叉试验上,此后多次 Cochrane 综述质疑证据强度,但因为没有头对头的替代选项,IVIg 一直稳坐标准疗法。EMPASSION 是少数敢直接设计成"对 IVIg 非劣效"而不是"对比安慰剂"的三期试验,这个设计本身比药物机制更值得注意。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
