@@ -100,3 +100,4 @@
 | 2026-12-07 | 周一·表型组学与图像表征学习 | MorphoHELM: A Comprehensive Benchmark for Evaluating Representations for Microscopy-Based Morphology Assays | Preprint (Microsoft Research New England) | https://github.com/microsoft/MorphoHELM |
 | 2026-12-08 | 周二·分子表征与性质预测 | ChemBERTa-3: An Open Source Training Framework for Chemical Foundation Models | 10.1039/D5DD00348B | https://doi.org/10.1039/D5DD00348B |
 | 2026-12-09 | 周三·单细胞与扰动生物学 | TranscriptFormer: A Cross-Species Generative Cell Atlas Across 1.5 Billion Years of Evolution | bioRxiv 10.1101/2025.04.25.650731 | https://doi.org/10.1101/2025.04.25.650731 |
+| 2026-12-10 | 周四·模型可靠性 | Calibrated Uncertainty Quantification on TDC ADMET: What Can Be Resolved Across 22 Datasets? | arXiv:2611.09373 | https://arxiv.org/abs/2611.09373 |

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-10 · 模型可靠性</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-10 · 周四</p>
+  <h1>模型可靠性</h1>
+</header>
+
+<div class="notice">今天 WebFetch 对 arxiv.org 的直接访问被拦截,论文正文表格里的精确数值没能核实,下面已明确标出哪一条是没查到的。</div>
+
+<h2>论文</h2>
+
+<h3>Calibrated Uncertainty Quantification on TDC ADMET: What Can Be Resolved Across 22 Datasets?</h3>
+<p class="meta">
+  Fredsgaard, Andersen, Schmidt(DTU,丹麦技术大学)· NeurIPS 2026 相关 track<br>
+  arXiv: <a href="https://arxiv.org/abs/2611.09373" target="_blank" rel="noopener">2611.09373</a>
+</p>
+
+<p><strong>核心主张</strong>:在 TDC 全部 22 个 ADMET 数据集上系统比较 11 种带校准的 UQ pipeline,发现没有一种方法能在所有数据集、所有校准指标上稳居第一——"哪个 UQ 方法最好"这个问题,在这个基准规模下只能部分回答。</p>
+
+<p><strong>方法</strong>:11 条 pipeline 里,10 条共享同一个 MLP 架构(区别在于是否用 MC dropout、deep ensemble、以及不同的后校准手段),另外 1 条是非神经网络基线 LightGBM,所有 pipeline 用同一套分子特征。22 个任务里 13 个二分类、9 个回归,每个数据集规模在 <strong>475–13,094</strong> 个化合物之间(经过结构去重整理后)。评估用嵌套交叉验证:10 种化学切分 × 5 个模型种子 × 5 个外层 fold。回归任务用 90% 预测区间覆盖率误差 |PICP − 0.90| 衡量校准,分类任务用 Brier score 和区间分数。</p>
+
+<p><strong>报告的关键数字</strong>:Ensemble MC dropout 在平均排名上,同时在 TDC 任务表现、Brier score、90% 区间分数三项指标上都排第一;但在区间分数这一项上,它和 LightGBM、以及其余全部 5 种 ensemble pipeline 落在"统计上无法和最优区分"的同一组里。LightGBM 在部分数据集上能拿第一,但在另一些数据集上排到最后,TDC 排名跨度从第一到末位都有,导致它的平均排名明显落后于 ensemble MC dropout。<strong>这部分我没能核实到具体的平均排名数值和校准误差的精确数字</strong>——arxiv.org 在这次运行的沙箱里被拦截,只能靠搜索引擎摘要片段反复交叉确认到上面这个方向性结论,无法拿到论文正文表格(Appendix Table 3)里的精确数。</p>
+
+<p><strong>最大方法学弱点</strong>:测试集用的是 TDC 官方给定的固定 scaffold split,但这几周我们已经见过多篇文章(Clever Hans in Chemistry、Beyond Random Splits、还有一个未发表论文的 GitHub 复现项目 admet-split-truth)指出 scaffold split 本身对真实部署时的协变量偏移未必是有代表性的切分方式——用一个本身乐观程度存疑的切分去衡量"校准是否可靠",校准结论能不能外推到真实的"下一批化合物"场景,是要打问号的。另外 10 条神经网络 pipeline 全部基于同一个 MLP + 同一套特征,这把"哪种 UQ 技巧最好"这个问题,限定在了一个很窄的架构选择里。</p>
+
+<p><strong>和我课题的接口</strong>:没有直接接口。这是分子性质预测的校准方法学基准,不涉及图像或细胞轨迹数据。唯一可能迁移的是思路层面——"在固定数据量级下,系统性比较多种校准手段,报告哪些结论能稳,哪些不能"这个评估范式,本身可以搬到任何我自己的回归/分类输出上,但数据 domain 完全不同。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界这类系统性 UQ/校准基准测试,欧洲的计算化学组(这次是 DTU)和美国 MIT/MUBen 那条线都在做;业界做 ADMET 预测平台的公司(Schrödinger、Simulations Plus 等)会消费这类基准,但很少自己发表这种系统性的校准方法学评测。</p>
+
+<h2>五分钟判断题(找死穴)</h2>
+
+<div class="question-box">
+  <p>论文里 10 个神经网络 pipeline 全部基于同一个 MLP 架构,只有校准/集成方式不同,只有 LightGBM 是非神经网络的。如果把基座架构从 MLP 换成图神经网络或预训练分子 transformer,你觉得"ensemble MC dropout 平均排名最好"这个结论还站得住吗?哪个环节最可能先翻?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Biogen litifilimab 三期 AMETHYST 达标(皮肤红斑狼疮),同日两项系统性红斑狼疮三期试验失败</h3>
+<p class="meta">
+  HCPLive / Dermatology Times / BioPharm International 等多家报道 · 2026年12月3日公布
+</p>
+
+<p><strong>发生了什么</strong>:Biogen 公布 litifilimab(抗 BDCA2 单抗)三期 AMETHYST 试验顶线数据,<strong>455</strong> 名活动性亚急性/慢性皮肤红斑狼疮(CLE)、对抗疟药难治或不耐受的成人患者入组,主要终点为第 24 周 CLASI-70 响应,达标(<strong>p=0.0001</strong>),关键次要终点 CLASI-50、CLASI 0-3 也均达标。同一天,同一个药在系统性红斑狼疮(SLE)的三期 TOPAZ-1、TOPAZ-2 两项试验里,主要终点(第 52 周 SLE Responder Index-4 疾病活动改善)双双未达标。</p>
+
+<p><strong>AI 真实含量评估</strong>:基本为零。litifilimab 是靶向 BDCA2、抑制浆细胞样树突状细胞的生物制剂,来自传统抗体药物开发路线,这条新闻链条里没有任何 AI 发现或设计平台的痕迹。</p>
+
+<p><strong>历史对照</strong>:同一靶点/机制,皮肤端达标而系统性红斑狼疮端不达标,在狼疮药物开发史上不是新鲜事。AstraZeneca 的 anifrolumab 走过几乎一样的路:2018年 TULIP-1 用 SRI-4 做主要终点直接失败(300mg 组响应率 <strong>36%</strong> vs 安慰剂 <strong>40%</strong>,p=0.41),换成 BICLA 终点后 TULIP-2 才成功(<strong>47.8%</strong> vs <strong>31.5%</strong>,p=0.001),最终 2021 年靠 BICLA 这条路获批上市(Saphnelo)。SLE 临床试验对终点选择极度敏感,这是领域里反复出现、不断教育新进入者的教训,不是 litifilimab 一家的问题。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
