@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-12 · 经典必读</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-12 · 周六</p>
+  <h1>经典必读</h1>
+</header>
+
+<div class="notice">今天核实 Lipinski 原文被反复引用的合规率数字时,Advanced Drug Delivery Reviews 原文、ScienceDirect topics 页面、Wikipedia、ResearchGate 镜像在这个环境里全部被拦截(DNS 解析失败)。四条阈值本身和"违反两条以上风险升高"这条规则,在多个独立二级来源里交叉确认一致;但网上常被引用的"90% 的候选只违反 0-1 条"这个具体百分比,我没能找到可核实的来源,下面没有把它当事实写进去。</div>
+
+<h2>论文</h2>
+
+<h3>Lipinski's Rule of Five</h3>
+<p class="meta">
+  C.A. Lipinski, F. Lombardo, B.W. Dominy, P.J. Feeney · <em>Advanced Drug Delivery Reviews</em> 23(1–3): 3–25, 1997<br>
+  DOI: <a href="https://doi.org/10.1016/S0169-409X(96)00423-1" target="_blank" rel="noopener">10.1016/S0169-409X(96)00423-1</a>
+</p>
+
+<p><strong>核心主张</strong>:口服小分子的吸收/渗透性,可以用四个计算得到的分子描述符粗筛,把大概率吸收差的候选提前刷掉,不需要做湿实验。</p>
+
+<p><strong>方法</strong>:这不是建模论文。作者对当时已经走到临床(至少二期)的候选药物做回顾性描述符统计——分子量、计算 logP、氢键供体数(OH+NH 计数)、氢键受体数(O+N 计数)。观察到这批"已经被工业界筛过一轮"的分子高度聚集在某个范围,于是把这个范围的边界定成经验阈值:<strong>MW ≤ 500、logP ≤ 5、HBD ≤ 5、HBA ≤ 10</strong>,外加一条容忍规则——违反两条以上才算真的有风险,违反一条还算正常。整套东西是频率统计 + 专家画线,没有做任何 held-out 验证,也不是预测模型。</p>
+
+<p><strong>报告的关键数字</strong>:见上方核实说明——四条阈值和"违反两条以上风险升高"这条规则可以确认,反复被引用的具体合规百分比今天没能核实,不写进来当事实。</p>
+
+<p><strong>最大方法学弱点</strong>:训练集是幸存者偏差的产物——只统计了被制药工业一轮一轮筛过、活到临床的分子,不是所有被合成过的化学空间,更不是"吸收好"的充分条件。它描述的是"工业界当时愿意往前推的分子长什么样",不是"什么样的分子一定能被吸收"。它也完全不覆盖后来大量成药的模态:大环、PROTAC、天然产物、肽类,以及环孢素这类本身就大幅违反 Ro5 却照样成药的口服药。把它当硬性筛选标准而不是粗筛提示,是最容易被误用、也最容易被过度外推的地方。</p>
+
+<p><strong>和我课题的接口</strong>:没有直接接口。这是分子侧的入门词汇,不是我现在实验平台会用到的工具,但是后面读任何虚拟筛选、分子生成论文都绕不开的背景常识。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:规则本身已经是教科书内容,不再是研究前沿。后续分两条线:一是"beyond Ro5"扩展,应对大环、PROTAC 等新模态(学界化学信息学组、Vertex、Genentech 这类工业界药化团队);二是生成模型/虚拟筛选 benchmark(GuacaMol、MOSES)把 Ro5-style 描述符过滤当作最基础的 drug-likeness 检查项——几乎所有做分子生成的组,从学界到 Insilico Medicine、Recursion 这类公司,都在用它当最低门槛,而不是当研究对象。</p>
+
+<h2>五分钟判断题(换域)</h2>
+
+<div class="question-box">
+  <p>如果把 Ro5 这种"用几个简单 descriptor 定经验阈值,违反两条以上才算风险"的思路,搬到你自己的数据上——比如给"有迁移潜力的细胞"或"PGCC 形态"画一个特征阈值框——第一个会崩掉的假设是什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>OptiTROP-Breast03:sacituzumab tirumotecan 对比化疗,一线晚期三阴性乳腺癌</h3>
+<p class="meta">
+  SABCS 2026 公布,同期 <em>NEJM</em> 发表 · 2026 年 12 月 9 日
+</p>
+
+<p><strong>发生了什么</strong>:537 名未经治疗的局部晚期/转移性三阴性乳腺癌患者(PD-L1 CPS&lt;10,或既往用过早期 PD-1/PD-L1 抑制剂)按 1:1 随机分配到 sacituzumab tirumotecan(Trop-2 ADC,5 mg/kg,每两周一次,n=267)或医生选择化疗(n=270)。中位 PFS <strong>12.1 个月 vs 6.0 个月</strong>,HR = <strong>0.41</strong>(95% CI 0.32–0.52,P&lt;0.001)。客观缓解率 <strong>68.9% vs 51.9%</strong>。总生存尚不成熟但趋势有利。≥3 级不良事件发生率两组相近(53.6% vs 56.3%)。</p>
+
+<p><strong>AI 真实含量评估</strong>:几乎没有。sac-TMT 是传统抗体-药物偶联物(Trop-2 单抗 + 拓扑异构酶抑制剂载荷 + 专有连接子),这次读出验证的是连接子/载荷化学工程的迭代效果,公开报道里看不到任何计算设计或 AI 筛选环节。这条新闻不该被算进"AI 药物发现"的账上。</p>
+
+<p><strong>历史对照</strong>:同一条 Trop-2 ADC 路线、同一个 TNBC 适应症,巧合地也是 HR=0.41——第一代 sacituzumab govitecan 在 2021 年发表的 ASCENT 试验里(晚期多线耐药 TNBC,468 名可评估患者),靠 PFS 5.6 对 1.7 个月、HR 0.41、P&lt;0.001 把 Trop-2 ADC 这条路线立住。五年后 sac-TMT 把同一个化学原理往更早线挪、绝对数字往上抬,范式没变:抗体定位 + 小分子载荷杀伤。这条线的进展一直靠连接子化学和适应症前移在推,AI 始终是边缘角色。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>

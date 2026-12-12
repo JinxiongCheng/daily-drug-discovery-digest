@@ -102,3 +102,4 @@
 | 2026-12-09 | 周三·单细胞与扰动生物学 | TranscriptFormer: A Cross-Species Generative Cell Atlas Across 1.5 Billion Years of Evolution | bioRxiv 10.1101/2025.04.25.650731 | https://doi.org/10.1101/2025.04.25.650731 |
 | 2026-12-10 | 周四·模型可靠性 | Calibrated Uncertainty Quantification on TDC ADMET: What Can Be Resolved Across 22 Datasets? | arXiv:2611.09373 | https://arxiv.org/abs/2611.09373 |
 | 2026-12-11 | 周五·微流控/实验平台与AI结合 | Label-free enrichment and identification of circulating tumor cells integrating inertial microfluidics and deep learning | 10.1016/j.bioana.2026.08.004 | https://www.sciencedirect.com/science/article/pii/S2950435X26000296 |
+| 2026-12-12 | 周六·经典必读 | Lipinski's Rule of Five(Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings) | 10.1016/S0169-409X(96)00423-1 | https://doi.org/10.1016/S0169-409X(96)00423-1 |
