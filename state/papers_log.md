@@ -105,3 +105,4 @@
 | 2026-12-12 | 周六·经典必读 | Lipinski's Rule of Five(Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings) | 10.1016/S0169-409X(96)00423-1 | https://doi.org/10.1016/S0169-409X(96)00423-1 |
 | 2026-12-13 | 周日·反面教材 | Do Larger Models Really Win in Drug Discovery? A Benchmark Assessment of Model Scaling in AI-Driven Molecular Property and Activity Prediction | arXiv:2604.26498 / bioRxiv DOI:10.64898/2026.04.29.721568 | https://arxiv.org/abs/2604.26498 |
 | 2026-12-14 | 周一·表型组学与图像表征学习 | Morphological map of under- and overexpression of genes in human cells | 10.1038/s41592-025-02753-9 / bioRxiv 10.1101/2024.12.02.624527 | https://doi.org/10.1038/s41592-025-02753-9 |
+| 2026-12-15 | 周二·分子表征与性质预测 | GLACIER: A Multimodal Student-Teacher Foundation Model for Molecular Property Prediction | arXiv:2606.11382 | https://arxiv.org/abs/2606.11382 |
