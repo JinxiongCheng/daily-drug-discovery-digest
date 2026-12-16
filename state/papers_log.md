@@ -106,3 +106,4 @@
 | 2026-12-13 | 周日·反面教材 | Do Larger Models Really Win in Drug Discovery? A Benchmark Assessment of Model Scaling in AI-Driven Molecular Property and Activity Prediction | arXiv:2604.26498 / bioRxiv DOI:10.64898/2026.04.29.721568 | https://arxiv.org/abs/2604.26498 |
 | 2026-12-14 | 周一·表型组学与图像表征学习 | Morphological map of under- and overexpression of genes in human cells | 10.1038/s41592-025-02753-9 / bioRxiv 10.1101/2024.12.02.624527 | https://doi.org/10.1038/s41592-025-02753-9 |
 | 2026-12-15 | 周二·分子表征与性质预测 | GLACIER: A Multimodal Student-Teacher Foundation Model for Molecular Property Prediction | arXiv:2606.11382 | https://arxiv.org/abs/2606.11382 |
+| 2026-12-16 | 周三·单细胞与扰动生物学 | MechPert: Mechanistic Consensus as an Inductive Bias for Unseen Perturbation Prediction | arXiv:2602.13791(ICLR 2026) | https://arxiv.org/abs/2602.13791 |
