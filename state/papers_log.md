@@ -108,3 +108,4 @@
 | 2026-12-15 | 周二·分子表征与性质预测 | GLACIER: A Multimodal Student-Teacher Foundation Model for Molecular Property Prediction | arXiv:2606.11382 | https://arxiv.org/abs/2606.11382 |
 | 2026-12-16 | 周三·单细胞与扰动生物学 | MechPert: Mechanistic Consensus as an Inductive Bias for Unseen Perturbation Prediction | arXiv:2602.13791(ICLR 2026) | https://arxiv.org/abs/2602.13791 |
 | 2026-12-17 | 周四·模型可靠性 | Explicit Applicability Domain Calculations Can Help Determine When Uncertainty Estimates Are Less Reliable | 10.1021/acsomega.5c11875 | https://doi.org/10.1021/acsomega.5c11875 |
+| 2026-12-18 | 周五·微流控/实验平台与AI结合 | Label-free interferometry platform for drug response profiling of bioprinted tumor organoids at single-organoid resolution | 10.1038/s41596-026-01375-5 | https://doi.org/10.1038/s41596-026-01375-5 |

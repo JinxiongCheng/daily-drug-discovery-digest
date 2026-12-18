@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-18 · 微流控/实验平台与AI结合</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-18 · 周五</p>
+  <h1>微流控 / 实验平台与AI结合</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Label-free interferometry platform for drug response profiling of bioprinted tumor organoids at single-organoid resolution</h3>
+<p class="meta">
+  Wang, B. et al.(共同通讯:Michael Teitell, UCLA;Alice Soragni, 现 University of Colorado;仪器搭建:Reed lab, VCU)· <em>Nature Protocols</em>,2026年6月4日在线发表<br>
+  DOI: <a href="https://doi.org/10.1038/s41596-026-01375-5" target="_blank" rel="noopener">10.1038/s41596-026-01375-5</a>
+</p>
+<p class="notice">经 UCLA Health、VCU News、Massey Cancer Center、WorldPharmaNews 多个独立新闻稿交叉确认为真实发表,非会议摘要或撤稿。</p>
+
+<p><strong>核心主张</strong>:把肿瘤细胞用生物打印压成单层薄片状 organoid,配合高速活细胞干涉成像(HSLCI)和深度学习分割/追踪,可以在不染色、不破坏样本的前提下,对每一个 organoid 单独、连续地记录药物响应轨迹,替代终点式的 CellTiter-Glo 这类裂解检测。</p>
+
+<p><strong>方法怎么做的</strong>:生物打印把肿瘤细胞(建系细胞系或患者来源样本)挤压成厚度约 <strong>70 μm</strong> 的均匀薄层"小方块",让几乎所有 organoid 落在同一个焦平面上,解决常规 3D 培养(Matrigel 包埋)成像时焦面漂移的问题。HSLCI 做无标记、定量相位延时成像;深度学习模型(基于 U-Net 的分割,仓库 <code>soragnilab/unetsegmentation</code>)逐帧分割每个 organoid,机器学习追踪模块把分割结果串成单个 organoid 随时间的生长/死亡轨迹,按药物处理条件分组比较。</p>
+
+<p><strong>关键数字</strong>:没能核实到。今天沙箱里 nature.com、pmc.ncbi.nlm.nih.gov、biorxiv.org、doi.org 全部解析失败,GitHub 上的流程仓库 README 也不含任何量化指标。能交叉确认的只有定性描述——"可同时评估数百种候选药物"、"规模可达数千个 organoid/样本"、测试对象包括建系细胞系和至少一例患者来源肿瘤样本。具体的相位信号-活力相关系数、分割准确率、吞吐量数字,今天没能联网核实,不编。</p>
+
+<p><strong>最大方法学弱点</strong>:生物打印把 organoid 强行压成约 70 μm 的单层薄片,这是为了成像方便做的几何妥协,不是肿瘤的自然状态。常规 3D 培养里 organoid 是包埋在基质胶里的立体结构,迁移、侵袭这类依赖三维空间约束的表型在被压扁后大概率失真——这个平台做"药物杀伤效率排序"可能没问题,但如果有人拿它的结果去谈侵袭性或迁移相关结论,就要打问号。另外全部证据链依赖 HSLCI 相位信号和真实活力的相关性,这个相关性本身今天没能核实,等于地基没看到。</p>
+
+<p><strong>和我的课题的接口</strong>:直接相关。单-organoid 分辨率、无标记、时间分辨地追踪表型变化,这和我自己做的微流控迁移 assay、PGCC 形态筛选目标几乎同构,只是载体从微流控通道换成了生物打印单层 + 干涉成像而不是延时荧光显微。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界集中在 UCLA(Teitell/Soragni,现 Soragni 已转去 Colorado)、VCU(Reed lab 负责仪器);更广的 organoid 单样本药敏筛选圈子还有 Hubrecht/Clevers 系的衍生公司、瑞典 Karolinska 相关团队。企业端做患者来源 organoid 药敏的有 Vivodyne、SEngine Precision Medicine 这类;更泛的无标记表型分析平台(Deepcell、Phenomic AI)方向相近但用的是显微成像而非干涉测量。</p>
+
+<h2>五分钟判断题(审稿人视角)</h2>
+
+<div class="question-box">
+  <p>如果你是这篇 <em>Nature Protocols</em> 的审稿人,针对"把 organoid 生物打印压成约 70 μm 单层来保证成像在同一焦面"这一步设计,你会提哪条 major comment?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>没找到近 7 天内够分量的新闻,改用「历史上的今天」:Padcev(enfortumab vedotin)加速批准,2019-12-18</h3>
+<p class="meta">
+  <a href="https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-enfortumab-vedotin-ejfv-metastatic-urothelial-cancer" target="_blank" rel="noopener">FDA 官方声明</a>
+</p>
+
+<p>搜了多轮(Dec 11–18 窗口内的临床读出、FDA 决定、并购),能核实到的新进展大多卡在 12 月 7–11 日(Immunic 双 III 期 MS 失败、Dianthus MMN II 期数据、sac-TMT TNBC III 期——这条昨天已经推过),没有落在严格 7 天窗口内的新条目,所以今天换成「历史上的今天」,替代常规新闻。</p>
+
+<p><strong>发生了什么</strong>:2019年12月18日,FDA 基于单臂 EV-201 试验(<strong>N=125</strong>,既往接受过 PD-1/PD-L1 和铂类化疗的局部晚期/转移性尿路上皮癌)给 enfortumab vedotin(抗 Nectin-4 抗体-MMAE 偶联药物)加速批准。确认的客观缓解率 <strong>44%</strong>(完全缓解 <strong>12%</strong>,部分缓解 <strong>32%</strong>),中位缓解持续时间约 <strong>7.6 个月</strong>。</p>
+
+<p><strong>AI 真实含量</strong>:零。这是经典抗体-药物偶联物(ADC),靶点发现和抗体/linker/payload 设计都是传统湿实验流程,公开资料里没有任何 AI/ML 参与的痕迹。</p>
+
+<p><strong>历史对照</strong>:加速批准之后,enfortumab vedotin 走的是典型 ADC 路径——确证性 III 期(EV-301)验证了生存获益,随后转为完全批准并逐步前移到更早治疗线、联合用药。这和这个月才读到的 sac-TMT 在 TNBC 的轨迹几乎是同一个模板:单臂数据先拿加速批准或突破性数据,确证性 III 期决定能走多远。过去十年尿路上皮癌和乳腺癌的 ADC 故事基本都在重复这条曲线,和 AI 没关系,靠的是抗体工程和 linker 化学本身的进步。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
