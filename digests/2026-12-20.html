@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-20 · 反面教材</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-20 · 周日</p>
+  <h1>反面教材</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>The Metric Picks the Winner: Evaluation Choice Flips Model Rankings for Drug-Response Prediction in Unseen Chemistry</h3>
+<p class="meta">
+  Dhruv Agarwal, Riya Bisht · arXiv:2606.12639(2026年6月10日提交,cs.LG,交叉 q-bio.QM)<br>
+  <a href="https://arxiv.org/abs/2606.12639" target="_blank" rel="noopener">https://arxiv.org/abs/2606.12639</a>
+</p>
+
+<p><strong>核心主张</strong>:换一个评估指标,药物响应预测的"冠军模型"直接反转——比赛官方指标下赢的深度模型,换成逐基因方差加权的代理指标后,变成同组里最差的化学感知模型。</p>
+
+<p><strong>方法怎么做的</strong>:作者用 VCPI 虚拟细胞预测竞赛公开的 THP-1 细胞 DRUG-seq 扰动数据集,训练集 <strong>14,026</strong> 个化合物,按 Bemis-Murcko scaffold split(而非随机切分)留出一个真正未见过骨架的测试集。同一批预测,分别用两套指标打分:(1)竞赛官方的 active-set weighted MSE(wMSE);(2)作者提出的逐基因逆方差加权代理指标。比较的模型包括竞赛里表现最好的融合(fusion)解码器、一个用 Morgan 指纹做正则化线性回归的简单基线,以及若干检索式方法。</p>
+
+<p><strong>关键数字</strong>:官方 wMSE 下,fusion decoder 比线性指纹基线低 <strong>0.012 wMSE</strong>(paired bootstrap <strong>p&lt;1e-4</strong>),显著更好;均值基线 wMSE 为 <strong>0.535</strong>,竞赛组织方给出的参考基线是 <strong>0.507</strong>。换成逆方差加权代理指标后排名反转,线性指纹回归反而胜出,fusion decoder 变成所有化学感知模型里最差的一个。</p>
+
+<p><strong>最大方法学弱点</strong>:论文证明了"指标选择能反转排名",但没有回答"所以该用哪个指标"——没有给出贴近下游真实决策(比如要不要把某化合物送去湿实验验证)的判据来裁定哪套指标更该被信任。证据只来自一个细胞系(THP-1)、一种扰动读出(DRUG-seq),容易被过度外推成"深度模型在扰动预测里普遍不可靠",但样本范围窄,没验证能否推广到其他细胞系或读出方式。</p>
+
+<p><strong>和我的课题的接口</strong>:间接有。提醒我以后做任何扰动响应或筛选命中排序的模型对比时,必须说明用的哪个指标,并检查排名在换指标后是否稳定;方法本身不涉及图像或微流控数据,不能直接搬。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:这类"评估指标审计"主要是学界做基准评测的组在推,围绕 virtual cell/perturbation benchmark 的评测生态圈(例如 Theis lab 一系的工作);竞赛组织方(VCPI)客观上制造了被审计的靶子,但没有主动做这类自我审计。</p>
+
+<h2>五分钟判断题(数字体检)</h2>
+
+<div class="question-box">
+  <p>官方 wMSE 下 fusion decoder 比线性基线低 <strong>0.012</strong>(均值基线 0.535,参考基线 0.507)。如果 scaffold split 测试集只有几十个化合物,这么小的均值差配上 p&lt;1e-4,你觉得可信吗?为什么。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>AstraZeneca 收购 Rhythm Pharmaceuticals,最高 $11.2B</h3>
+<p class="meta">
+  公司公告 + 多家媒体转述(Axios、GEN、Pharmaceutical Technology 等)· 2026年12月15日宣布<br>
+  <a href="https://www.axios.com/pro/biotech-deals/2026/12/15/astrazeneca-rhythm-pharma-11-2-billion" target="_blank" rel="noopener">https://www.axios.com/pro/biotech-deals/2026/12/15/astrazeneca-rhythm-pharma-11-2-billion</a>
+</p>
+
+<p><strong>发生了什么</strong>:AstraZeneca 以每股 <strong>$128</strong> 现金收购 Rhythm 全部已发行股份,对应股权价值约 <strong>$10.1B</strong>;另加每股 <strong>$14</strong> 的或有价值权利(CVR,总计约 <strong>$1.1B</strong>),在特定监管里程碑达成后支付。交易预计 2027 上半年完成。这是 AZ 自 2021 年以 $39B 收购 Alexion 以来最大的一笔收购。</p>
+
+<p><strong>AI 真实含量</strong>:零。Rhythm 的核心药物 setmelanotide(Imcivree)来自洛克菲勒大学关于 MC4R 通路的经典遗传学研究,靶点发现和临床开发走的是传统路径。这笔收购是对一个已获批、商业化验证过的资产的常规并购,和 AI 无关。</p>
+
+<p><strong>历史对照</strong>:同样的模式在 AZ 自己身上发生过两次——2021 年收购 Alexion,买的也是一家靠孤儿药定价把早期通路发现变成商业资产的公司。当大药厂内部发现变贵变慢时,并购已经扛过临床和商业风险的资产,比自己重新发现更省事。这和"AI 能不能让发现本身变便宜"是两件独立的事。</p>
+
+<h2>本周复盘(探索期进度检查)</h2>
+
+<p><strong>注意力落点</strong>:<code>state/direction_notes.md</code> 这周(12-14 到 12-20)依然不存在,没有任何新记录;<code>state/feedback.md</code> 本周也没有新反馈。这是这个栏目连续第 <strong>16 个周日</strong>空白——从 9 月 4 日首次运行到今天,方向线索这个机制从未被真正启动过。</p>
+
+<p><strong>地形更新</strong>:本周七篇——周一 Morphological map(基因过表达/敲低形态图谱)、周二 GLACIER(多模态分子基础模型)、周三 MechPert(机制先验扰动预测)、周四 Applicability Domain(不确定性可靠性)、周五 无标记干涉测量类器官平台(你的主场)、周六 BERT、周日今天的指标审计。覆盖了轮换表能覆盖的全部维度,没有哪一篇特别突出成为会被主动回来问的东西。</p>
+
+<p><strong>倒计时</strong>:距 2026-12-31 只剩 <strong>11 天</strong>。连续 16 周方向线索栏空白,距离硬截止只剩最后一个周末。不客气地说:如果这十一天里这一栏还是空的,"探索期自然收敛出方向"不会发生,12 月 31 日会是一个没有数据支撑、被迫靠直觉拍板的截止日。现在就该开始填,哪怕只写一个词。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
