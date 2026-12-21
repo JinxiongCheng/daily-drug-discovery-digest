@@ -111,3 +111,4 @@
 | 2026-12-18 | 周五·微流控/实验平台与AI结合 | Label-free interferometry platform for drug response profiling of bioprinted tumor organoids at single-organoid resolution | 10.1038/s41596-026-01375-5 | https://doi.org/10.1038/s41596-026-01375-5 |
 | 2026-12-19 | 周六·经典必读 | BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding | arXiv:1810.04805 | https://arxiv.org/abs/1810.04805 |
 | 2026-12-20 | 周日·反面教材 | The Metric Picks the Winner: Evaluation Choice Flips Model Rankings for Drug-Response Prediction in Unseen Chemistry | arXiv:2606.12639 | https://arxiv.org/abs/2606.12639 |
+| 2026-12-21 | 周一·表型组学与图像表征学习 | CHAMMI-75: Pre-training Multi-Channel Models with Heterogeneous Microscopy Images | arXiv:2512.20833(ICLR 2026) | https://arxiv.org/abs/2512.20833 |
