@@ -112,3 +112,4 @@
 | 2026-12-19 | 周六·经典必读 | BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding | arXiv:1810.04805 | https://arxiv.org/abs/1810.04805 |
 | 2026-12-20 | 周日·反面教材 | The Metric Picks the Winner: Evaluation Choice Flips Model Rankings for Drug-Response Prediction in Unseen Chemistry | arXiv:2606.12639 | https://arxiv.org/abs/2606.12639 |
 | 2026-12-21 | 周一·表型组学与图像表征学习 | CHAMMI-75: Pre-training Multi-Channel Models with Heterogeneous Microscopy Images | arXiv:2512.20833(ICLR 2026) | https://arxiv.org/abs/2512.20833 |
+| 2026-12-22 | 周二·分子表征与性质预测 | Tabular foundation models for in-context prediction of molecular properties | arXiv:2604.16123 | https://arxiv.org/abs/2604.16123 |

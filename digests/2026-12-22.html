@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-22 · 分子表征与性质预测</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-22 · 周二</p>
+  <h1>分子表征与性质预测</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Tabular foundation models for in-context prediction of molecular properties</h3>
+<p class="meta">
+  Karim K. Ben Hicham, Jan G. Rittig, Martin Grohe, Alexander Mitsos(RWTH Aachen)· arXiv:2604.16123(2026年4月17日提交,v2 4月20日)<br>
+  <a href="https://arxiv.org/abs/2604.16123" target="_blank" rel="noopener">https://arxiv.org/abs/2604.16123</a>
+</p>
+
+<p><strong>核心主张</strong>:分子性质预测不一定非要微调分子基础模型——把分子基础模型的冻结(frozen)embedding 直接喂给预训练好的表格基础模型(tabular foundation model,做 in-context learning,不需要为新任务训练),在低到中等数据量场景下,效果能打平甚至超过微调过的分子基础模型本身,同时省掉大部分训练成本。</p>
+
+<p><strong>方法怎么做的</strong>:6 种分子表示(3 种分子基础模型 CheMeleon/CLAMP/SMI-TED 的冻结 embedding,加 RDKit2d、Mordred 两种经典描述符,加 Morgan fingerprint)分别接到 2 种表格基础模型(TabPFN、TabICL)上,组成 12 种 featurizer-model 配置。表格基础模型不针对具体任务训练,而是把训练集当作"上下文"直接喂进去做预测(in-context learning)。拿这 12 种配置,和微调过的分子基础模型(如微调版 CheMeleon)在多个标准药物/化工性质预测基准上比较,核心指标是"赢率"(win = 排名最优,或和最优在统计上不可区分)。</p>
+
+<p><strong>关键数字</strong>:表现最好的组合是 TabPFN + 冻结 CheMeleon embedding,在 30 个 MoleculeACE 任务上赢率最高达到 <strong>100%</strong>,和微调 CheMeleon 打平甚至反超。计算成本上,相比微调基础模型这条路线,用 2048 维 CheMeleon embedding 做案例研究时,CPU 上快 <strong>27 倍</strong>,GPU 上快 <strong>46 倍</strong>。Morgan fingerprint 的表现明显弱于描述符和基础模型 embedding;同一种分子表示下,TabPFN 多数情况下优于 TabICL。(没能核实到逐任务的具体 Pearson r / RMSE 数值,摘要和二手报道里给出的是赢率这个汇总指标,这一点我没查到更细的数字。)</p>
+
+<p><strong>最大方法学弱点</strong>:这套比较被明确框定在 low-to-medium-data regime 内。TabPFN 这类 in-context learner 本身在预训练时设定了最大 context 长度(通常是几千到一万多样本量级),数据量一旦超出这个量级,大概率会被能持续从更多数据里学习的 fine-tuning 反超。论文选择在低数据区间做比较,这个前提条件如果读者不留意,很容易被过度泛化成"冻结 embedding + ICL 永远优于 fine-tuning"。</p>
+
+<p><strong>和我的课题有没有接口</strong>:弱接口。我们微流控筛选单次实验拿到的化合物-表型数据点往往是几十到几百个,正好落在这篇论文声称 TabPFN 吃得消的区间——对候选化合物做结构到效应的外推时,可以不微调直接拿 CheMeleon embedding 喂 TabPFN 试试。但这篇测的是理化/ADMET 性质,细胞表型层面的 representation 能不能直接套用同一套分子 embedding,没有把握。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界主要是 tabular FM 原创团队(Prior Labs / Frank Hutter,苏黎世)和化工背景的 RWTH Aachen(Mitsos 组)这类交叉应用团队;分子基础模型本身来自不同团队(CheMeleon、SMI-TED 分别有独立作者群)。业界目前关注这条路线的主要是做早期小分子 ADMET 筛选、数据量天然就少的 biotech,还没看到大药厂公开跟进。</p>
+
+<h2>五分钟判断题(找死穴)</h2>
+
+<div class="question-box">
+  <p>论文的比较被限定在 low-to-medium-data regime(数据量级大致在表格基础模型训练时设定的 context 长度以内)。如果把场景换成某个性质预测任务积累了上万个标注分子的大数据场景,"TabPFN + 冻结 embedding 打平/超过微调 CheMeleon"这个结论还站得住吗?一句话给出判断和理由。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Rezolute 公布 ersodetug 治疗肿瘤性高胰岛素血症的 3 期 upLIFT 完整结果</h3>
+<p class="meta">
+  多家媒体(BioSpace、RTTNews、FierceBiotech 等)转述公司公告 · 2026年12月16日公布<br>
+  <a href="https://biospace.com/press-releases/rezolute-announces-positive-results-from-the-phase-3-uplift-study-in-tumor-hyperinsulinism" target="_blank" rel="noopener">https://biospace.com/press-releases/rezolute-announces-positive-results-from-the-phase-3-uplift-study-in-tumor-hyperinsulinism</a>
+</p>
+
+<p><strong>发生了什么</strong>:Rezolute 的抗胰岛素受体变构负调节抗体 ersodetug(RZ358),在 16 名肿瘤性高胰岛素血症(tumor HI)患者中做的单臂 3 期 upLIFT 研究,完整统计分析结果公布。主要终点是 8 周治疗期内葡萄糖输注速率(GIR)较基线下降 ≥50% 的患者比例:<strong>14/16(88%,95% CI 62–98%,p&lt;0.0001)</strong>。所有应答者还同时实现了静脉葡萄糖的完全停用(p&lt;0.0001)。安全性上,唯一的药物相关不良事件是 2 名患者出现多毛;另有 4 例死亡(2 例在主要治疗期内、2 例在开放标签延伸期内),公司将其全部归因于肿瘤进展,判定与药物无关。</p>
+
+<p><strong>AI 真实含量</strong>:零。Ersodetug 源自 XOMA 358/XMetD 项目,是十多年前用经典抗体发现技术(噬菌体展示/杂交瘤路线)做出的全人源单抗,这条新闻里看不到任何 AI 参与的痕迹。</p>
+
+<p><strong>历史对照</strong>:同一个药物在"congenital HI"适应症的姐妹 3 期试验(sunRIZE)去年底(2025年12月)报告未达到主要和次要终点,如今在"tumor HI"适应症上却达标——这组对照很像 20 多年前的 trastuzumab(Herceptin):Slamon 等人 2001 年发表在 NEJM 的关键 3 期试验里,trastuzumab 加化疗 vs 化疗单药,在 HER2 过表达的转移性乳腺癌患者中把客观缓解率从 32% 提到 50%、中位疾病进展时间从 4.6 个月延长到 7.4 个月(均 p&lt;0.001),但在 HER2 阴性乳腺癌里 trastuzumab 完全不起作用。"congenital HI"和"tumor HI"虽然共享"高胰岛素血症"这个病名,但致病机制不同(前者是 β 细胞基因调控异常,后者常是肿瘤异位分泌胰岛素/IGF-2),同一个药物可以在一个适应症里赢、在另一个里输。这对 AI 药物发现的启示是:按病名而不按机制分层训练适应症选择/性质预测模型,容易踩到同一个坑。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
