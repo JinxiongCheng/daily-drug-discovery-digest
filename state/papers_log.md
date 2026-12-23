@@ -113,3 +113,4 @@
 | 2026-12-20 | 周日·反面教材 | The Metric Picks the Winner: Evaluation Choice Flips Model Rankings for Drug-Response Prediction in Unseen Chemistry | arXiv:2606.12639 | https://arxiv.org/abs/2606.12639 |
 | 2026-12-21 | 周一·表型组学与图像表征学习 | CHAMMI-75: Pre-training Multi-Channel Models with Heterogeneous Microscopy Images | arXiv:2512.20833(ICLR 2026) | https://arxiv.org/abs/2512.20833 |
 | 2026-12-22 | 周二·分子表征与性质预测 | Tabular foundation models for in-context prediction of molecular properties | arXiv:2604.16123 | https://arxiv.org/abs/2604.16123 |
+| 2026-12-23 | 周三·单细胞与扰动生物学 | scGPT: toward building a foundation model for single-cell multi-omics using generative AI | 10.1038/s41592-024-02201-0 | https://doi.org/10.1038/s41592-024-02201-0 |

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-23 · 单细胞与扰动生物学</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-23 · 周三</p>
+  <h1>单细胞与扰动生物学</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>scGPT: toward building a foundation model for single-cell multi-omics using generative AI</h3>
+<p class="meta">
+  Haotian Cui, Chloe Wang, Hassaan Maan 等(University of Toronto / Vector Institute)· <em>Nature Methods</em>,2024年2月26日在线发表 · DOI: 10.1038/s41592-024-02201-0(bioRxiv 预印本 10.1101/2023.04.30.538439)<br>
+  <a href="https://doi.org/10.1038/s41592-024-02201-0" target="_blank" rel="noopener">https://doi.org/10.1038/s41592-024-02201-0</a>
+</p>
+
+<p><strong>核心主张</strong>:单细胞转录组不需要为每个下游任务单独建模——在超过 3300 万个细胞上预训练一个生成式 Transformer,把同一套预训练表征通过微调迁移到多个任务上,包括 Perturb-seq 扰动响应预测,效果优于此前的任务专用模型。</p>
+
+<p><strong>方法怎么做的</strong>:把基因表达量 binning 成离散 token,用类 GPT 的自回归/掩码生成式目标在 33M+ 细胞上预训练一个 Transformer encoder。扰动预测这个下游任务上,用 Adamson(87 个单基因 CRISPRi 扰动)和 Norman(131 个双基因组合 + 105 个单基因扰动)两个 Perturb-seq 数据集微调,输入扰动身份,预测扰动后的基因表达谱,用 Pearson correlation 衡量预测值和真实值的吻合度。</p>
+
+<p><strong>关键数字</strong>:原论文报告 scGPT 微调后在 Adamson、Norman 两个数据集上全面超过此前的任务专用方法(含 GEARS)。但独立复现用"delta correlation"(扰动前后表达差值的 PCC,比全谱相关系数更严格)给出的数字低得多:Adamson 上 <strong>PCC = 0.609</strong>,Norman(组合扰动更多、任务更难)上只有 <strong>PCC = 0.405</strong>。同一个模型,换一种更贴近"扰动特异性信号"的指标,数字直接腰斩。</p>
+
+<p><strong>最大方法学弱点</strong>:Systema(11 月 11 日推过,<em>Nature Biotechnology</em> 2025)专门检验了 Adamson、Norman、Replogle(K562)这几个数据集,发现里面存在"系统性变异"——扰动组之间共享的、和具体扰动基因无关的表达漂移——任何模型只要能捕捉到这种数据集共性漂移,相关系数就会被人为抬高,简单均值基线剔除这部分后和微调过的 scGPT 表现相近。也就是说 scGPT 论文"全面超越 baseline"的结论,相当一部分建立在评估指标本身偏向利用数据集共性而非真正学到扰动特异性因果信号这一点上。</p>
+
+<p><strong>和我的课题有没有接口</strong>:没有直接技术接口。这是转录组扰动空间,不是图像或迁移轨迹数据,方法本身搬不过来。但"系统性变异/数据集共性漂移会抬高相关系数"这个陷阱是通用的——我们做 PGCC 形态筛选或微流控迁移表型比较时,同样要检查相关系数的提升是不是来自孔间/批次共性而不是处理特异性效应。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界方面 Vector Institute/多伦多(scGPT 原班人马)、Theis 组(慕尼黑,scFoundation/Geneformer 一系)、Satija 组、Broad Institute 都在做单细胞基础模型;业界 Arc Institute(STATE,推过两次)、Genentech、NVIDIA BioNeMo 投入都不小,但独立基准(Systema、PertEval-scFM、VCBench,都推过)这两年持续在给这类工作泼冷水。</p>
+
+<h2>五分钟判断题(找死穴)</h2>
+
+<div class="question-box">
+  <p>原论文用全基因组表达谱的 Pearson r 报告扰动预测效果,而不是只看差异表达基因的 delta correlation。如果把评估指标换成只统计差异表达基因的 delta correlation,scGPT 相对于简单基线的领先幅度会不会消失?为什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Xenon Pharmaceuticals 公布 azetukalner 治疗重度抑郁障碍的 3 期 X-NOVA2 topline 数据</h3>
+<p class="meta">
+  多家媒体(Psychiatric Times、HCPLive、FierceBiotech 等)转述公司公告 · 2026年12月16日公布<br>
+  <a href="https://www.fiercebiotech.com/biotech/xenons-phase-3-win-depression-drug-soothes-analysts-safety-concerns" target="_blank" rel="noopener">https://www.fiercebiotech.com/biotech/xenons-phase-3-win-depression-drug-soothes-analysts-safety-concerns</a>
+</p>
+
+<p><strong>发生了什么</strong>:Xenon 的 Kv7 钾通道激动剂 azetukalner(源自抗癫痫药物平台 XEN1101)20mg 单药治疗,在 357 名意向治疗(ITT)人群的重度抑郁障碍(MDD)患者中做的随机双盲安慰剂对照 3 期研究 X-NOVA2,达到主要终点:第 6 周 HAM-D17 评分相对安慰剂多下降 <strong>3.94 分</strong>(一处报道给出 p ≈ 0.0000005),试验设计时按 90% 功效预设检测 2.5 分差异,实际观察值超出这个阈值。该研究此前曾因 9 月出现精神病相关不良事件暂停过入组。</p>
+
+<p><strong>AI 真实含量</strong>:零。这是经典离子通道药理学产物,源自十多年前的抗癫痫药物研发项目,检索到的全部资料里没有任何 AI/机器学习参与靶点发现或分子设计的痕迹。</p>
+
+<p><strong>历史对照</strong>:抗癫痫药物"跨科改嫁"精神科是个老套路——丙戊酸从抗癫痫药变成双相情感障碍的一线情绪稳定剂,加巴喷丁被大量超适应症用于焦虑。这类分子的共同教训是:原本为一条神经通路设计的药物,在另一通路上的安全信号(这次是精神病相关 AE)往往要到大规模 3 期甚至上市后才暴露,而不是在早期机制研究阶段被预见到。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
