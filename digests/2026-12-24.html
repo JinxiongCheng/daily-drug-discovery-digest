@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-24 · 模型可靠性</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-24 · 周四</p>
+  <h1>模型可靠性</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Abstention Spends Its Budget on Local Label Variance More Than on Novelty: Auditing Conformal Calibration and Selective Prediction under Molecular Scaffold Shift</h3>
+<p class="meta">
+  Arnav Srivastava, Krishna Kassetty · arXiv 预印本,2026年11月 · arXiv:2611.01512<br>
+  <a href="https://arxiv.org/abs/2611.01512" target="_blank" rel="noopener">https://arxiv.org/abs/2611.01512</a>
+  (配套代码与结果:<a href="https://github.com/arnavsriva/conformal-abstention-scaffold-shift" target="_blank" rel="noopener">github.com/arnavsriva/conformal-abstention-scaffold-shift</a>)
+</p>
+
+<p><strong>核心主张</strong>:split conformal 校准 + 选择性预测(弃权)这套"事后补丁"并不能像看起来那样标出"化学上真正新颖"的分子——区间宽度主要跟踪的是局部标签方差(噪声),控制掉这一项之后,区间宽度和化学新颖性几乎不相关;在固定实验预算下,按区间宽度或集成方差弃权,命中精度从没有稳定超过直接按点预测排序。</p>
+
+<p><strong>方法怎么做的</strong>:在两个 MoleculeNet 基准上做 Bemis–Murcko scaffold split——Lipophilicity(回归,n=4200)和 BBBP(分类,n=1975)。用 split conformalized quantile regression(CQR)产生预测区间(α=0.10,名义覆盖 90%)。先证明 CQR 的 conformal correction 项是个常数,不改变弃权排序;再计算区间宽度与"局部标签方差"(局部邻域标签方差,代表随机噪声)、以及和"化学新颖性"的 Spearman 相关与偏相关;最后在固定 assay 预算(EVAL 集的 15%,弃权比例扫 5/10/20/30%)下,比较"按区间宽度/3 成员 bootstrap 集成方差弃权后排序"和"直接按点预测排序"的命中精度(命中阈值取 FIT 集标签的第 80 百分位),覆盖 1 个预先设定配置加 20 个探索性配置,每个配置 18 次重复取均值。</p>
+
+<p><strong>关键数字</strong>:Lipophilicity 上,区间宽度与局部标签方差的 Spearman <strong>ρ = 0.309</strong>;控制局部标签方差后,区间宽度和新颖性的偏相关只剩 <strong>ρ = 0.067</strong>——宽区间主要来自噪声,不是真正的新分子。固定预算下点预测排序的命中精度是 <strong>0.615</strong>,区间宽度弃权相对这个基线的配对提升是 <strong>−0.024</strong>(反而更差),在全部 21 个设置里都没有可靠的正向提升。作为对照,他们自己的 conformal 区间在这个 shift 场景下覆盖率也没达标:Lipophilicity regime A 的 PICP 只有 <strong>0.841</strong>(目标 0.90),regime B 为 0.904,随机划分对照组是 0.905。</p>
+
+<p><strong>最大方法学弱点</strong>:只在两个很小、被用烂了的 MoleculeNet 基准(n=4200 和 n=1975)上做审计,这两个数据集的噪声结构和真实制药内部多 batch、多 assay 的筛选数据差别很大;更关键的是,他们自己的 conformal 区间在 regime A 下覆盖率只有 0.841,明显低于名义的 0.90,也就是说他们拿来做"宽度不代表新颖性"这个诊断的尺子,本身在他们要审计的这个 shift 场景下就没校准准——这会让结论的稳健性打折扣。</p>
+
+<p><strong>和我的课题有没有接口</strong>:没有直接技术接口,这是小分子性质预测,不是图像或迁移轨迹数据。但诊断逻辑完全可以搬:做 PGCC 形态筛选或微流控迁移表型的 hit calling/outlier 判定时,同样要问一个"看起来特别"的孔,是真的表型新颖,还是那个局部条件下标签本身方差就大——这篇给了一个可复制的"偏相关拆分噪声 vs 新颖性"模板。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:这种"审计/证伪 selective prediction 在化学里是否真的有效"的工作目前主要是零散的个人/小团队 arXiv 产出,不是某个固定大组或大公司在系统推进;conformal prediction 方法本身的学术源头是 Vovk/Gammerman,药物化学方向长期有 Ulf Norinder、Lars Carlsson(原阿斯利康)在推,但工业界对"诚实弃权"机制的实际采纳还很零星。</p>
+
+<h2>五分钟判断题(换域)</h2>
+
+<div class="question-box">
+  <p>这篇把"区间宽/集成方差大"拆成了"局部标签方差"和"真正的化学新颖性"两部分,发现前者才是主因。如果把这套诊断搬到你自己的 PGCC 形态筛选或微流控迁移轨迹的 outlier 判定上:"局部标签方差"在你的体系里具体对应什么?第一个会让这套诊断失效的假设是什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>AstraZeneca 以最高 112 亿美元收购 Rhythm Pharmaceuticals</h3>
+<p class="meta">
+  AstraZeneca 官方公告、STAT、BioPharma Dive 等 · 2026年12月15日宣布<br>
+  <a href="https://www.astrazeneca.com/content/az-se/media/pressmeddelanden/svenska_pressmeddelanden/2026/astrazeneca-to-acquire-rhythm-pharmaceuticals--expanding-its-rar.html" target="_blank" rel="noopener">AstraZeneca 官方公告</a>
+</p>
+
+<p><strong>发生了什么</strong>:AstraZeneca 与 Rhythm Pharmaceuticals 于 2026 年 12 月 15 日签署最终协议,以每股 <strong>128 美元</strong>现金收购,对应股权价值约 <strong>101 亿美元</strong>;另附一份与 Prader-Willi 综合征适应症 FDA 获批挂钩的 CVR,最多再加约 11 亿美元,交易总额最高达 <strong>112 亿美元</strong>。收购价相对 Rhythm 在 2026 年 11 月 3 日(并购传闻首次见报前一天)收盘价 86.44 美元溢价 <strong>48%</strong>。标的核心资产是 Imcivree(setmelanotide),一款靶向黑皮质素 4 受体(MC4R)的罕见遗传性肥胖药物。(严格说这条新闻发生在 9 天前,略超出"近 7 天"的标准,本周内没找到数字同样确凿的更新事件,所以用了这条。)</p>
+
+<p><strong>AI 真实含量</strong>:零。这是一笔经典的商业化资产并购——买的是已上市、有收入的罕见病药物特许经营权,检索到的交易公告和报道里没有任何 AI/机器学习参与靶点发现、分子设计或患者分层的痕迹。</p>
+
+<p><strong>历史对照</strong>:MC4R 这个靶点在肥胖领域有过一次明确的失败。默沙东的广谱 MC4R 激动剂 MK-0493 在 2000 年代中期针对一般性肥胖人群做了 2 期试验,2009 年发表的结果显示它没能在普通肥胖患者中产生有临床意义的体重下降。Rhythm 这次能卖到百亿美元规模,走的是完全不同的路:不做"广谱肥胖人群",而是精确定位到 POMC、PCSK1、LEPR 等基因缺陷导致的罕见单基因肥胖亚群。同一个受体靶点,从广撒网失败到窄人群成功,中间差的是患者分层,不是分子本身。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
