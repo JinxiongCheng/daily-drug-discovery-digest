@@ -115,3 +115,4 @@
 | 2026-12-22 | 周二·分子表征与性质预测 | Tabular foundation models for in-context prediction of molecular properties | arXiv:2604.16123 | https://arxiv.org/abs/2604.16123 |
 | 2026-12-23 | 周三·单细胞与扰动生物学 | scGPT: toward building a foundation model for single-cell multi-omics using generative AI | 10.1038/s41592-024-02201-0 | https://doi.org/10.1038/s41592-024-02201-0 |
 | 2026-12-24 | 周四·模型可靠性 | Abstention Spends Its Budget on Local Label Variance More Than on Novelty: Auditing Conformal Calibration and Selective Prediction under Molecular Scaffold Shift | arXiv:2611.01512 | https://arxiv.org/abs/2611.01512 |
+| 2026-12-25 | 周五·微流控/实验平台与AI结合 | High-throughput single cell motility analysis using nanowell-in-microwells | 10.1039/D5LC00478K | https://doi.org/10.1039/D5LC00478K |

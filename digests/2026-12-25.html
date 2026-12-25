@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-25 · 周五·微流控/实验平台与AI结合</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-25 · 周五</p>
+  <h1>微流控/实验平台与AI结合</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>High-throughput single cell motility analysis using nanowell-in-microwells</h3>
+<p class="meta">
+  Pan Deng et al. · <em>Lab on a Chip</em>, 2025, 25(15), 3672–3681 · DOI:10.1039/D5LC00478K(2025年7月在线发表,CC BY 开放获取)<br>
+  <a href="https://doi.org/10.1039/D5LC00478K" target="_blank" rel="noopener">https://doi.org/10.1039/D5LC00478K</a>
+</p>
+
+<p><strong>核心主张</strong>:把单细胞逐个限制在纳米级微孔(nanowell)里逐个追踪,用几何约束代替图像分割来解决"单细胞迁移追踪难"这个老问题;这批干净的单细胞轨迹图像本身就足够训练一个分类器,直接从图像判断细胞是否处于迁移状态。</p>
+
+<p><strong>方法怎么做的</strong>:在 384 孔板基础上,每个微孔里嵌套约 1200 个 70×70×60 μm 的 nanowell,每个 nanowell 限制单个细胞,去掉细胞间相互作用,简化分割和追踪。用 Calcein AM 标记 MDA-MB-231 乳腺癌细胞,每小时成像一次持续 12 小时,在三种条件下各在 6 个微孔内追踪 300 个细胞:血清饥饿、标准 10% FBS 培养、10 ng/mL TNF-α 刺激 4 小时后培养。按中心点位移算运动速度,以 5 μm/hour 为阈值把细胞二分类为 migrating/idle,用这批共 15,594 张标注图像训练一个 CNN,在留出细胞上测分类准确率。</p>
+
+<p><strong>关键数字</strong>:三种条件下平均运动速度分别为 <strong>4.4±3.1</strong>(饥饿)、<strong>12.2±9.6</strong>(标准)、<strong>15.9±11.0</strong>(TNF-α)μm/hour——TNF-α 刺激比标准培养再提升约 <strong>30%</strong>,比饥饿基线高 <strong>3.6 倍</strong>。<strong>93%</strong> 的细胞在 12 小时内保持单一方向持续移动,方向持续性很强。CNN 在留出细胞上对 migrating 类的分类准确率为 <strong>80%</strong>,idle 类为 <strong>82%</strong>。</p>
+
+<p><strong>最大方法学弱点</strong>:nanowell 本身是一个 70×70×60 μm 的硬几何边界,论文自己也承认细胞轨迹会"沿着 nanowell 边界"走——也就是说那 93% 的方向持续性,有相当一部分可能是墙壁把细胞逼成直线运动,而不是细胞内在的迁移persistence表型。把这个数字当成"细胞本身迁移持续性"的读数,而不做"去掉几何限制后持续性是否还在"的对照,是最容易被过度外推的地方。另外 80–82% 的分类准确率是在同一批数据、同一套阈值标注下测的,没有看到跨批次或跨细胞系的泛化检验。</p>
+
+<p><strong>和我的课题有没有接口</strong>:直接接口。这就是我自己在做的微流控单细胞迁移实验的另一条技术路线——用几何限制替代图像分割来降低轨迹提取成本,"用约束几何简化分割、再拿干净轨迹训分类器"这个思路可以直接拿来对比我们自己 migration assay pipeline 的瓶颈在哪一步。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:这篇本身是 UBC 工程系一个小组(Pan Deng 等)的产出,上游有 imagecyte.bio 这类做定制 microwell 板耗材的小公司在供货;往大了看,单细胞运动的高内涵成像分析赛道主要是 Sartorius(IncuCyte)、Molecular Devices 这类商业活细胞成像平台厂商在做产品化,学术端则分散在各个微流控/机械生物学实验室,没有形成统一的大组或标准。</p>
+
+<h2>五分钟判断题(先猜后看)</h2>
+
+<div class="question-box">
+  <p>细胞被限制在 nanowell 里,用"平均运动速度 > 5 μm/hour"这条阈值把图像标成 migrating/idle 两类,训练 CNN 直接从单细胞荧光图像预测这个标签,在留出细胞上测准确率,瞎猜基线是 50%。你猜 CNN 在 migrating 类和 idle 类上的留出准确率大概是什么量级?比瞎猜高多少?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>FDA 近 40 年来首次大修临床试验监管规则(Operation TrialBlazer)</h3>
+<p class="meta">
+  FDA 官方新闻稿、Lexology、HLC 等 · 2026年12月18日宣布<br>
+  <a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-first-major-clinical-trial-regulatory-overhaul-40-years-advances-operation-trialblazer" target="_blank" rel="noopener">FDA 官方新闻稿</a>
+</p>
+
+<p><strong>发生了什么</strong>:FDA 于 2026 年 12 月 18 日发布公告,提出近 40 年来首次对临床试验监管框架(围绕 IND / 21 CFR Part 312 体系)的大修,命名为"Operation TrialBlazer"。核心变化:重新界定申办方(sponsor)和研究者(investigator)的责任边界;要求申办方在试验启动前及试验过程中持续做有文件记录的、基于风险的质量管理评估;把窄义的"CRO"换成更广的"service providers",要求书面协议和明确的职责转移签字;拟取消或简化沿用多年的 FDA 1572 表格。同时公布了首批 <strong>9 对</strong>"加速 IND 试点"(Expedited IND Pilot)参与者。公众意见征询期持续到 2027 年,最终规则若落地预计发布后一年生效,FDA 保留对是否放行试验、是否临床搁置的最终决定权,试点参与者也不例外。</p>
+
+<p><strong>AI 真实含量</strong>:零。这是一次纯行政/监管流程的规则重写,目的是厘清责任主体、加快 IND 审批节奏,检索到的所有报道里都没有提到 AI/机器学习参与了这次规则制定的论证或试点筛选逻辑。</p>
+
+<p><strong>历史对照</strong>:上一次对 IND/临床试验监管框架的结构性大修大致可追溯到 1980 年代——1987 年 FDA 在 AIDS 疫情压力下修订 21 CFR Part 312,新增 Subpart E(Treatment IND),允许在三期尚未完成前就扩大重症患者的用药准入,后续又催生了 1992 年的加速批准通道。这次"近 40 年来首次大修"的时间线正好对上。历史规律是:监管框架的结构性松绑往往不是技术驱动的,而是外部压力逼出来的——当年是患者倡导运动,这次官方给出的说法是提速和减负。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
