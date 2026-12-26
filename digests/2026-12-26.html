@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-26 · 周六·经典必读</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-26 · 周六</p>
+  <h1>经典必读</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>A Simple Framework for Contrastive Learning of Visual Representations(SimCLR)</h3>
+<p class="meta">
+  Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton · Google Research · ICML 2020 · arXiv:2002.05709<br>
+  <a href="https://arxiv.org/abs/2002.05709" target="_blank" rel="noopener">https://arxiv.org/abs/2002.05709</a>
+</p>
+
+<p><strong>核心主张</strong>:不需要专门架构、不需要 memory bank,只要把数据增强组合、非线性投影头、大 batch、长训练这几件事做对,对比学习就能让 ResNet-50 的无监督表征在 linear evaluation 下追平同架构的监督训练基线。</p>
+
+<p><strong>方法怎么做的</strong>:对同一张图片做两次随机增强(random crop+resize、水平翻转、颜色抖动、高斯模糊的组合),这两张算一个正样本对;同一 minibatch 里其余所有图片(及其增强版本)都算负样本。用 base encoder(ResNet-50)提取表征,再接一个非线性投影头(两层 MLP)把表征映射到算对比损失(NT-Xent,归一化温度缩放交叉熵)的空间;下游任务只用 encoder 的输出,投影头训练完就丢掉。</p>
+
+<p><strong>关键数字</strong>:linear evaluation 下 ImageNet top-1 准确率 <strong>76.5%</strong>,比之前最好的对比方法 CPC v2(71.5%)高约 5 个百分点,和同架构监督训练 ResNet-50 基本打平。只用 <strong>1%</strong> 的 ImageNet 标签做 fine-tune,top-5 准确率达到 <strong>85.8%</strong>,论文称超过用 100 倍标签训练的 AlexNet。去掉非线性投影头、换成线性或不加投影头,下游线性分类准确率相对下降超过 <strong>10%</strong>。</p>
+
+<p><strong>最大方法学弱点</strong>:整套增强组合(尤其是颜色抖动、随机裁剪)是针对自然图像调出来的——隐含假设是"颜色、局部纹理是可以丢弃的 nuisance variation"。这个假设在自然图像上成立,换到显微图像上大概率不成立:多通道荧光图像里颜色/通道本身就是生物学信号(比如 Cell Painting 的不同染色通道对应不同细胞器),直接照搬这套增强会把该保留的信息当噪声删掉。另外效果强依赖大 batch(4096–8192)和长训练,负样本数和 batch size 耦合在一起,复现成本不低。</p>
+
+<p><strong>和我的课题有没有接口</strong>:有接口但不能直接搬。我在读的 Cell Painting 自监督表征(周一主题里 DINO 系、masked siamese 这类工作)本质上是这套对比学习框架的延伸,但 SimCLR 原版的颜色/裁剪增强策略对多通道荧光图像是有损的,照搬会破坏信号,这正是周一那批论文要重新设计增强方式的原因。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:对比自监督这条线由 Google Research、Meta AI(MoCo、DINO/DINOv2)这类大厂研究组持续迭代;把它搬到显微图像上的主要是 Broad Institute 的 Carpenter lab、JUMP Consortium 这类做 Cell Painting 表征学习的学术团队,以及 Recursion、Valence Labs 这类做表型筛选的公司。</p>
+
+<h2>五分钟判断题(数字体检)</h2>
+
+<div class="question-box">
+  <p>论文称用 1% ImageNet 标签 fine-tune 后 top-5 达到 85.8%,超过用 100 倍标签训练的 AlexNet。ImageNet 有 1000 类,1% 标签约等于每类 13 张图。只靠每类 13 张图从零训练,能到 85.8% top-5 吗?如果不能,这个"超过 AlexNet"的对比到底在比什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>AstraZeneca Saphnelo(anifrolumab)LAVENDER III期在皮肤红斑狼疮达到主要终点</h3>
+<p class="meta">
+  AstraZeneca 新闻稿(Business Wire)、HCPLive、FiercePharma · 2026年12月22日公布topline<br>
+  <a href="https://www.businesswire.com/news/home/20261222299420/en/SAPHNELO-LAVENDER-Phase-III-trial-met-primary-endpoint-and-all-key-secondary-endpoints-with-statistically-significant-and-highly-clinically-meaningful-results-in-cutaneous-lupus-erythematosus" target="_blank" rel="noopener">AstraZeneca 新闻稿(Business Wire)</a>
+</p>
+
+<p><strong>发生了什么</strong>:LAVENDER(NCT06015737)是一项全球多中心、随机、双盲、安慰剂对照III期试验,入组 <strong>339</strong> 名对抗疟药反应不足或不耐受的慢性/亚急性皮肤红斑狼疮(CLE)成人患者,测试皮下制剂的 anifrolumab。主要终点是第24周 CLASI-70 应答(CLASI-A 评分较基线下降≥70%)。公司12月22日公布topline:主要终点和所有关键次要终点(第12、24周的 CLASI 相关指标)均达到统计学显著且有临床意义的改善,具体效应量、p值尚未披露,安全性与该药已知的 SLE 适应症一致。</p>
+
+<p><strong>AI 真实含量</strong>:基本为零。Anifrolumab 是靶向 I 型干扰素受体亚基1(IFNAR1)的单抗,2021年已因系统性红斑狼疮(SLE)获批,这次是成熟分子向新适应症(CLE)扩展的常规III期试验,检索到的所有报道都没有提到 AI/机器学习参与此次试验设计或药物发现过程。</p>
+
+<p><strong>历史对照</strong>:狼疮药物历史上有过更极端的空窗——从1955年到2011年的56年里 FDA 没有批准任何新狼疮药,直到 belimumab(Benlysta)打破僵局。之后每拓展一个亚适应症(SLE→狼疮肾炎→现在的CLE),哪怕靶点机制已经在其他适应症里验证过,仍要重新跑一次完整III期。这是"验证过的机制不等于省掉适应症成本"的典型例子,也是药物研发成本结构性上涨(Eroom's Law 的一部分解释)背后,监管逻辑而非科学难度的贡献。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
