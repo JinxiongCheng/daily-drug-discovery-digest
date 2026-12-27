@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-27 · 周日·反面教材</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .review-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+  }
+  .review-box p {
+    margin: 0 0 10px;
+  }
+  .review-box p:last-child {
+    margin-bottom: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-27 · 周日</p>
+  <h1>反面教材</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Deep-Learning Based Docking Methods: Fair Comparisons to Conventional Docking Workflows</h3>
+<p class="meta">
+  Ajay N. Jain, Ann E. Cleves, W. Patrick Walters · arXiv:2412.02889<br>
+  <a href="https://arxiv.org/abs/2412.02889" target="_blank" rel="noopener">https://arxiv.org/abs/2412.02889</a>
+</p>
+
+<p><strong>核心主张</strong>:DiffDock 相对经典对接方法的"碾压级"优势,很大程度上是训练集里混入了大量和测试集高度同源的结构造成的假象;用一套调校到位的经典对接流程(Surflex-Dock)做公平比较,DiffDock 并不占优,甚至落后。</p>
+
+<p><strong>方法怎么做的</strong>:作者设计了两套对比场景——已知结合位点的"局部对接"和不知道位点的"盲对接",同一批测试复合物上并行跑 DiffDock、Surflex-Dock、Glide、AutoDock Vina、Gnina。关键控制点是训练集时间切分:Surflex-Dock 的打分函数刻意不使用 2019 年后的 PDB 信息,对齐 DiffDock 论文声称的时间切分;但作者指出 DiffDock 实际训练用了约 17,000 个共晶结构(PDBBind 2020 版的 98%),其中大量和 363 个测试案例高度同源,构成隐性信息泄漏。</p>
+
+<p><strong>关键数字</strong>:已知结合位点、2.0Å RMSD 阈值下,Surflex-Dock 的 Top-1/Top-5 成功率为 <strong>68%/81%</strong>,DiffDock 为 <strong>45%/51%</strong>,Glide 与 Surflex-Dock 相近(67%/73%)。盲对接场景下,1.0Å 阈值 Surflex-Dock 领先 DiffDock <strong>15–20 个百分点</strong>;2.0Å 阈值 Top-1 大致打平,但 Top-5 上 Surflex-Dock 仍领先约 10 个百分点。</p>
+
+<p><strong>最大方法学弱点</strong>:作者之一(Jain)是 Surflex-Dock 的原始开发者,商业关联明显,这不是中立第三方复现;"公平比较"本身是个可调旋钮——给经典方法调多少参、给 DL 方法多少训练数据的裁量权在作者手里。而且全文只深入打了 DiffDock 一个靶子,把结论推广成"DL 对接普遍被高估"证据还不够。</p>
+
+<p><strong>和我的课题有没有接口</strong>:没有。这是基于结构的虚拟筛选,和我现在做的表型成像、迁移轨迹分析没有方法学交集。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:经典对接阵营里 Pat Walters(现 Vertex,博客长期敲打 DL 对接方法的夸大宣传)、Ajay Jain(学界+Certara/OpenEye 商业线)活跃;DL 对接原始工作来自 MIT 的 Barzilay/Jaakkola 组;匹兹堡大学的 David Koes(Gnina 作者)两边都沾,是我们学校里离这件事最近的人。</p>
+
+<h2>五分钟判断题(找死穴)</h2>
+
+<div class="question-box">
+  <p>文中 Surflex-Dock 刻意不用 2019 年后的 PDB 信息,DiffDock 却用了含大量测试集同源结构的训练集。如果把这两个训练条件对调——给 Surflex-Dock 同等规模的后 2019 信息,把 DiffDock 换成严格去同源的时间切分——你觉得排名会翻盘吗?说出理由。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Novartis 公布 ianalumab 一线 ITP 的 Phase III VAYHIT1 试验未达主要终点</h3>
+<p class="meta">
+  Novartis 新闻稿 · 2026年12月21日<br>
+  <a href="https://www.novartis.com/us-en/news/media-releases/novartis-provides-update-phase-iii-vayhit1-study-ianalumab-first-line-immune-thrombocytopenia.md" target="_blank" rel="noopener">Novartis 新闻稿</a>
+</p>
+
+<p><strong>发生了什么</strong>:VAYHIT1 是一项 Phase III 试验,在新诊断、对糖皮质激素有反应的原发性免疫性血小板减少症(ITP)成人患者中,比较 ianalumab(四次每月静脉给药)+糖皮质激素 vs 糖皮质激素单药。主要终点是第12个月时脱离治疗的稳定缓解率。结果数值上偏向 ianalumab 组,但未达到统计学显著性。入组人数和具体缓解率 Novartis 未在新闻稿中披露,查不到。安全性与既往研究一致。</p>
+
+<p><strong>AI 真实含量</strong>:零。这是传统抗 CD19 单抗+糖皮质激素的常规晚期临床试验,所有检索到的报道都没有提到 AI/机器学习参与此次试验设计或该分子的发现过程。</p>
+
+<p><strong>历史对照</strong>:同一项目的二线试验 VAYHIT2(ianalumab 对比依曲波帕治疗难治性 ITP)倒是报出了显著结果(9mg/kg 组治疗失败风险比 <strong>HR=0.55,p=0.04</strong>)。"难治/二线人群显效,新诊断一线人群打平"这种分裂在 ITP 领域不是第一次——血小板生成素受体激动剂(romiplostim、eltrombopag)当年也是先在难治性 ITP 里拿到批准,后续想往新诊断一线人群扩展时屡屡受挫,很可能是因为一线人群本身对激素反应率已经很高,天花板效应压低了加药的可见增量。</p>
+
+<h2>周日额外复盘</h2>
+
+<div class="review-box">
+<p><strong>注意力落点</strong>:<code>state/direction_notes.md</code> 这个文件至今不存在——从 2026-09-03 运营以来,"今天这篇让我还想继续往下读什么"这一栏从未被填过一次。feedback.md 里也没有任何"这个方向再来几篇"的信号。这不是注意力分散,是这个本该用来暴露方向的工具从一开始就没被用过。</p>
+<p><strong>地形更新</strong>:本周六篇横跨三层——基础设施层(CHAMMI-75 多通道显微基础模型、scGPT 单细胞基础模型、表格基础模型做分子性质预测)、可靠性方法层(scaffold shift 下的弃权校准)、我的主场(纳米孔高通量单细胞运动分析)、经典奠基(SimCLR)。附注:SimCLR 这篇是重复推送,9月19日已经推过一次,轮换表对"经典必读"没做查重,这是系统漏洞,已记录。</p>
+<p><strong>倒计时</strong>:距离 2026年12月31日只剩 <strong>4 天</strong>。不是"还有几周"——这周结束探索期就到期了。在没有任何一次方向线索被填写的情况下,没有数据支持"你可以定了"这句话;但现实是时间已经不够再等数据收敛。要么现在明确给探索期一个新 deadline,要么从读过的六十多篇里凭直觉选一个方向往下扎——日历不会等注意力自己浮现。</p>
+</div>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
