@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-28 · 周一·表型组学与图像表征学习</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .review-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+  }
+  .review-box p {
+    margin: 0 0 10px;
+  }
+  .review-box p:last-child {
+    margin-bottom: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-28 · 周一</p>
+  <h1>表型组学与图像表征学习</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>CP-Agent: Context-Aware Multimodal Reasoning for Cellular Morphological Profiling under Chemical Perturbations</h3>
+<p class="meta">
+  Yuxin Zhang, Yiyao Li, Ping Shu Ho, Simon See, Zhenqin Wu, Kevin Tsia · ICLR 2026 · arXiv:2606.03435<br>
+  <a href="https://arxiv.org/abs/2606.03435" target="_blank" rel="noopener">https://arxiv.org/abs/2606.03435</a>
+</p>
+
+<p><strong>核心主张</strong>:用一个能调用工具的多模态 LLM agent,把 Cell Painting 图像的表征检索结果转成带机制假设的人可读报告,而不是只给一个分类标签。</p>
+
+<p><strong>方法怎么做的</strong>:核心是 CP-CLIP——一个对比学习对齐模块,把 Cell Painting 图像的 embedding 和结构化实验上下文(化合物、浓度、时间等文本描述)对齐到同一空间,训练数据来自 BBBC021、CPJUMP1、RxRx3 三个公开数据集,约 190 万图像-上下文对。CP-Agent 在 CP-CLIP 之上包一层带工具调用能力的 LLM agent,检索候选后结合外部工具生成一段结构化报告,包含可能的作用机制假设。</p>
+
+<p><strong>关键数字</strong>:CP-CLIP 在 treatment/MoA 判别上 F1 峰值 <strong>0.896</strong>。更值得看的是鲁棒性对比:clean prompt(干净文本描述)下,CP-CLIP 相对基线 CLIP 在浓度分类上只高出约 <strong>7.7 个点</strong>,time 分类上两者几乎打平(约 <strong>0.1 个点</strong>);但把文本 prompt 人为扰动后,基线 CLIP 大幅跌落,差距分别拉开到约 <strong>50.6 个点</strong>(浓度)和约 <strong>35 个点</strong>(time)。</p>
+
+<p><strong>最大方法学弱点</strong>:这个"鲁棒性优势"是靠人为扰动基线 CLIP 的输入制造出的弱对照组撑起来的——clean prompt 下两者在 time 分类上几乎没差距,说明方法本身在真实、未扰动场景下的绝对优势很有限。论文里很多"大幅领先"的数字,更多来自基线被刻意做弱,而不是 CP-CLIP 本身能力强。另外,agent 生成的机制假设报告完全没有经过湿实验验证,只在检索/分类指标上报数字,"听起来合理"不等于机制假设是对的。</p>
+
+<p><strong>和我的课题有没有接口</strong>:有一定接口。CP-CLIP"把图像 embedding 和结构化实验上下文对齐"的做法可以借来处理我自己的单细胞/微流控图像——把迁移轨迹图像或 PGCC 形态图像和药物处理条件、时间点一起做对比学习对齐,让下游检索/聚类带上下文纠偏而不是纯靠视觉相似。但 agent 生成报告那一层对我目前的课题用处不大,偏工具化产品。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界"agent + 表征学习"结合目前还少,多是计算机视觉/多模态 NLP 背景的组在推;业界 Recursion、Insitro 在做表征学习底座,Edison Scientific(Kosmos)、FutureHouse 这类"AI agent 做科研"的新公司在探这个方向,但多数还没和湿实验紧密绑定。</p>
+
+<h2>五分钟判断题(找死穴)</h2>
+
+<div class="question-box">
+  <p>这篇论文把"鲁棒性优势"的证明建立在对基线 CLIP 的 prompt 做人为扰动上(clean prompt 下 CP-CLIP 对 time 分类几乎不领先)。如果反过来,只测 clean 条件下的全部任务,这篇论文最大的卖点("context-aware alignment 显著更鲁棒")还能不能站得住?说说理由。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Edison Scientific 与 Eli Lilly 签署多年期 AI agent 药物发现研究合作</h3>
+<p class="meta">
+  报道时间约 2026-12-18(多家二级媒体转述,未能在 Lilly 或 Edison 官方新闻页核实到这个具体日期,日期本身也算没核实到位)<br>
+  <a href="https://mobihealthnews.com/news/edison-scientific-eli-lilly-partner-develop-ai-agents-drug-discovery" target="_blank" rel="noopener">mobihealthnews 报道</a>
+</p>
+
+<p><strong>发生了什么</strong>:Edison Scientific(旗下 agent 产品 Kosmos)与 Eli Lilly 宣布多年期研究合作,目标是开发帮 Lilly 科学家寻找候选分子的 AI agent,并计划训练/定制现有 AI 模型、建立评估基准。没有披露金额、疾病领域、具体分子或项目名、时间表,查不到。</p>
+
+<p><strong>AI 真实含量</strong>:几乎为 0 可验证内容。这条新闻本质是"宣布要签一份研究合作",所有具体工作还没发生。能验证的只是"双方宣布要做"这件事本身,不是"AI 已经做出了什么"。</p>
+
+<p><strong>历史对照</strong>:大药企 + AI 初创公司签多年期研究合作、承诺重做药物发现某环节,这个模式 2016–2021 年 IBM Watson Health 与 Pfizer、Teva 等多家药企都签过,当年同样媒体大量报道、几乎没有具体数字,最终 IBM 在 2022 年把 Watson Health 大部分资产贱卖给 Francisco Partners,这些合作没有一款获批药物可以归功于它们。签合作本身从不是 AI 有没有用的信号,得看签了几年后有没有具体、可验证的产出。</p>
+
+<p class="notice">距离探索期截止(2026-12-31)只剩 <strong>3 天</strong>(12-29、12-30、12-31),中间不再有一个周日——按当前机制,"周日额外复盘"不会在截止日前再触发一次。<code>state/direction_notes.md</code> 仍不存在,这一栏从未被填写过。如果这三天内不单独做一次收尾判断,探索期会在没有一次正式复盘的情况下直接到期。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>
