@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-29 · 周二·分子表征与性质预测</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .review-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+  }
+  .review-box p {
+    margin: 0 0 10px;
+  }
+  .review-box p:last-child {
+    margin-bottom: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2026-12-29 · 周二</p>
+  <h1>分子表征与性质预测</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>Benchmarking GNN Models on Molecular Regression Tasks with CKA-Based Representation Analysis</h3>
+<p class="meta">
+  Rajan, Ishaan Gupta(IIT Delhi)· arXiv:2602.20573(2026-02)<br>
+  <a href="https://arxiv.org/abs/2602.20573" target="_blank" rel="noopener">https://arxiv.org/abs/2602.20573</a>
+</p>
+
+<p><strong>核心主张</strong>:GNN 学到的分子表示和传统指纹(ECFP)表示占据的是两个基本独立的潜空间,所以把两者拼接融合,比单用 GNN 或单用指纹效果更好。</p>
+
+<p><strong>方法怎么做的</strong>:在 4 个分子回归任务(ESOL 水溶性、Lipophilicity、保留时间 Retention Time、血脑屏障渗透性 B3DB)上,对比 4 种 GNN 架构(GCN、GAT、GIN、GraphSAGE)和传统 ML 基线(指纹 + 经典模型),用 CKA(centered kernel alignment)量化不同表示空间之间的相似度;再搭一个把 GNN pooled embedding 和 ECFP4 指纹向量直接拼接的融合模型,对比单独模型。</p>
+
+<p><strong>关键数字</strong>:GNN embedding 和指纹 embedding 之间 <strong>CKA ≤ 0.46</strong>(两者基本独立)。GNN 内部则不然——GCN、GraphSAGE、GIN 三者高度收敛(<strong>CKA ≥ 0.88</strong>),GAT 相对独立(CKA 0.55–0.80)。融合模型相对单独 GNN,<strong>RMSE 改善 >7%</strong>。</p>
+
+<p><strong>最大方法学弱点</strong>:论文把"CKA 低 → 两种表示互补 → 融合涨点"当成因果链条,但没有设对照排除纯粹的"加参数/集成平均降方差"效应——如果把 GNN embedding 和它自己加噪声的版本拼接,或者和另一个独立训练的 GNN 拼接,很可能同样涨 RMSE,这种情况下涨点和"两种表示语义互补"没关系,只是标准的模型集成效应。另外 4 个数据集都偏小(分子数在千级),结论能否外推到工业规模虚拟筛选没有验证。</p>
+
+<p><strong>和我的课题有没有接口</strong>:间接。"不同架构学到的表示接近正交、融合能涨点"这个结论,可以类比到我自己的场景——比如把细胞形态学 embedding 和分子/扰动条件 embedding 拼接融合,但方法本身(GNN+指纹)跟我的课题没有直接接口。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学界不少 cheminformatics 组在做这类表示融合/基准测试(偏计算背景的组,如这篇的 IIT Delhi);业界实际上早就是标准操作——Relay Therapeutics、Schrödinger 这类计算驱动药物设计公司的内部 QSAR pipeline 普遍默认把指纹和图表示一起扔进集成模型,这篇论文更像是把业界已经在用的工程技巧补上一份学术验证。</p>
+
+<h2>五分钟判断题(审稿人视角)</h2>
+
+<div class="question-box">
+  <p>如果你是这篇论文的审稿人,给它提一条 major comment,该提哪一条?具体说出你会要求作者补哪个实验或哪个对照组。</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>AstraZeneca 彻底放弃 volrustomig(PD-1/CTLA-4 双特异性抗体)全部适应症开发</h3>
+<p class="meta">
+  2026-12-22<br>
+  <a href="https://www.fiercebiotech.com/biotech/astrazeneca-axes-volrustomig-capping-rapid-slide-5b-prospect-scrap" target="_blank" rel="noopener">fiercebiotech 报道</a>
+</p>
+
+<p><strong>发生了什么</strong>:AstraZeneca 宣布终止 volrustomig 的全部临床项目,包括三期 eVOLVE-HNSCC(头颈鳞癌)、eVOLVE-Cervical(宫颈癌,NCT06079671)、eVOLVE-Meso(间皮瘤,NCT06097728)。直接触发是 eVOLVE-HNSCC 预设的中期 futility 分析,公司未公开具体数值。这是继 2026 年 8 月三期 eVOLVE-Lung02(肺癌)因 futility 终止后的第二轮收缩。公司对这款药的峰值销售预期从 7 月的 <strong>&gt;50 亿美元</strong>,10 月下调到 <strong>30–50 亿美元</strong>,12 月归零。</p>
+
+<p><strong>AI 真实含量</strong>:0。这是一款常规双特异性抗体的常规三期失败,公开材料里没有任何 AI/ML 参与设计或分析的痕迹。</p>
+
+<p><strong>历史对照</strong>:和 Roche 的 anti-TIGIT 药物 tiragolumab 几乎是同一个剧本。2020–2024 年 Roche 围绕 TIGIT 这个靶点连续启动 10 项三期试验,早期数据单薄就被当成下一个免疫检查点蓝海重仓押注;结果 SKYSCRAPER-02(2022)、SKYSCRAPER-01(终局拖到 2022–2024)、SKYSCRAPER-06(2026)相继未达主要终点。两个案例的共同点:靶点故事讲得早、讲得大,三期收尾时都兑现不了。</p>
+
+<p class="notice">距离探索期截止(2026-12-31)只剩 <strong>2 天</strong>(12-30、12-31)。<code>state/direction_notes.md</code> 仍不存在,这一栏从未被填写过,也不会再有周日复盘。建议 12-31 当天即使不是周日,也单独做一次收尾判断,否则探索期会在零复盘的情况下直接过期。</p>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>

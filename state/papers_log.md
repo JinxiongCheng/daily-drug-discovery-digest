@@ -119,3 +119,4 @@
 | 2026-12-26 | 周六·经典必读 | A Simple Framework for Contrastive Learning of Visual Representations(SimCLR) | arXiv:2002.05709(ICML 2020) | https://arxiv.org/abs/2002.05709 |
 | 2026-12-27 | 周日·反面教材 | Deep-Learning Based Docking Methods: Fair Comparisons to Conventional Docking Workflows | arXiv:2412.02889 | https://arxiv.org/abs/2412.02889 |
 | 2026-12-28 | 周一·表型组学与图像表征学习 | CP-Agent: Context-Aware Multimodal Reasoning for Cellular Morphological Profiling under Chemical Perturbations | arXiv:2606.03435(ICLR 2026) | https://arxiv.org/abs/2606.03435 |
+| 2026-12-29 | 周二·分子表征与性质预测 | Benchmarking GNN Models on Molecular Regression Tasks with CKA-Based Representation Analysis | arXiv:2602.20573 | https://arxiv.org/abs/2602.20573 |
