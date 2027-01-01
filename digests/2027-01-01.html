@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027-01-01 · 周五·微流控/实验平台与AI结合</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1f2328;
+    --muted: #5b6470;
+    --accent: #a05a2c;
+    --card-bg: #ffffff;
+    --border: #e3e0da;
+    --highlight-bg: #fbf3e9;
+    --highlight-border: #c98a4b;
+    --link: #a05a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #e6e4df;
+      --muted: #9aa2ab;
+      --accent: #e0a870;
+      --card-bg: #1d2024;
+      --border: #2c3036;
+      --highlight-bg: #2a2318;
+      --highlight-border: #c98a4b;
+      --link: #e0a870;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.page-head {
+    margin-bottom: 28px;
+  }
+  header.page-head .date {
+    color: var(--muted);
+    font-size: 0.95em;
+    margin: 0 0 4px;
+  }
+  header.page-head h1 {
+    font-size: 1.5em;
+    margin: 0;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 1.15em;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.05em;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 14px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
+  }
+  ol li {
+    margin-bottom: 10px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.92em;
+    margin: 0 0 20px;
+  }
+  .notice {
+    color: var(--muted);
+    font-size: 0.92em;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 24px;
+  }
+  a {
+    color: var(--link);
+  }
+  strong {
+    color: var(--accent);
+  }
+  .question-box {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .question-box p {
+    margin: 0;
+  }
+  .review-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+  }
+  .review-box p {
+    margin: 0 0 10px;
+  }
+  .review-box p:last-child {
+    margin-bottom: 0;
+  }
+  .fill-box {
+    margin-top: 48px;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--muted);
+    min-height: 60px;
+  }
+  .fill-box .label {
+    font-size: 0.95em;
+    margin-bottom: 10px;
+  }
+  footer {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="page-head">
+  <p class="date">2027-01-01 · 周五</p>
+  <h1>微流控/实验平台与AI结合</h1>
+</header>
+
+<h2>论文</h2>
+
+<h3>μPharma: A microfluidic, AI-driven pharmacotyping platform for single-cell drug sensitivity prediction in leukemia</h3>
+<p class="meta">
+  Huiqian Hu 等 · <em>Med</em> 7(3): 100966(2026年3月13日)<br>
+  <a href="https://doi.org/10.1016/j.medj.2025.100966" target="_blank" rel="noopener">https://doi.org/10.1016/j.medj.2025.100966</a>(PMID: 41619724)
+</p>
+
+<p><strong>核心主张</strong>:用数字微流控(electrowetting 操控的微液滴)+ 多重免疫荧光 + 机器学习,在约4小时内从单个白血病细胞的蛋白表达、亚细胞定位和形态特征预测其对某种药物是否敏感,不需要真的给细胞加药观察死活。</p>
+
+<p><strong>方法怎么做的</strong>:单细胞被数字微流控分装进微液滴并做多重免疫荧光染色,测每个细胞内目标蛋白的表达量、亚细胞分布(比如核/质比例)以及细胞形态(大小、形状)。一个机器学习模型把这些单细胞层面的特征组合起来,预测该细胞来源的样本对某种靶向药是否敏感。团队在 T-ALL 细胞系和 patient-derived xenograft 上验证了两个药物:用磷酸化 LCK(pLCK)预测 dasatinib 敏感性(这是已知通路),并提出磷酸化 BCL2(pBCL2)作为此前未被报道过的 venetoclax 敏感性标志物。</p>
+
+<p><strong>关键数字</strong>:没能核实到。ScienceDirect、Cell Press(cell.com)、PubMed 这几个域名在这个沙箱里都连不上,St. Jude、University of Utah 的官方新闻稿和 MedicalXpress、Labmedica 的报道里也都只说"准确预测",没给出具体的准确率/AUC/敏感性-特异性数值。能确认的硬数字只有:验证了两个药物(dasatinib、venetoclax),检测窗口约4小时,标志物是 pLCK 和 pBCL2。这篇的量化效果这次没核实到——如果对你重要,建议直接查 <em>Med</em> 7(3): 100966 (2026) 原文。</p>
+
+<p><strong>最大方法学弱点</strong>:这套方法本质上是用蛋白标志物的表达和定位做"代理",而不是真的让细胞见到药物、观察功能性死亡或存活。预测效果完全依赖标志物-药物这对关联本身站不站得住——目前只验证了两对,其中 pLCK-dasatinib 本来就是已知靶点机制,算不上新发现,真正的考验是能不能在没有已知生物学先验的药物上稳定找到新标志物,并且跨患者、跨克隆保持一致。另外报道里也提到,即使大多数细胞敏感,少数耐药亚克隆存活同样能导致复发,这套单细胞预测如果不专门对亚克隆异质性建模,容易低估这个风险。</p>
+
+<p><strong>和我的课题有没有接口</strong>:有。同一类"单细胞表型(形态+标志物)→ ML 预测功能性结果→跳过真实干预"的思路,可以直接搬到我自己的 PGCC 形态筛选或微流控迁移系统上,用显微成像特征预测药物反应而不必做完整剂量曲线。但他们做的是悬浮的白血病细胞,我做的是贴壁/迁移的实体瘤细胞,具体表型特征需要重新定义。</p>
+
+<p><strong>这一类工作现在主要由谁在做</strong>:学术端是 St. Jude(Karol lab,白血病药理)和 University of Utah(digital microfluidics 平台)的合作;同类"单细胞表型预测功能"的思路在 Broad Institute(Cell Painting/Carpenter lab)也有对应版本。产业端做单细胞功能表型筛选的有 Bruker Cellular Analysis(原 Berkeley Lights/Phenomex)和 Mission Bio。</p>
+
+<h2>五分钟判断题(换域)</h2>
+
+<div class="question-box">
+  <p>μPharma 用蛋白标志物的亚细胞定位+细胞形态预测药物敏感性,完全跳过真实加药这一步。如果把这个思路搬到你的 PGCC 形态筛选或微流控迁移系统上,第一个会崩掉的假设是什么?</p>
+</div>
+
+<h2>新闻 + 历史对照</h2>
+
+<h3>Regeneron cemdi-poze 在 PNH 3期试验不劣于 eculizumab</h3>
+<p class="meta">
+  2026-12-22 公布 · ACCESS-1 试验 Cohort B<br>
+  <a href="https://investor.regeneron.com/news-releases/news-release-details/novel-combination-pozelimab-and-cemdisiran-poze-cemdi-achieved" target="_blank" rel="noopener">Regeneron 官方新闻稿</a> ·
+  <a href="https://www.fiercepharma.com/pharma/eyeing-2027-filing-regeneron-rounds-out-case-veopoz-livsayis-combo-rare-blood-disorder-pnh" target="_blank" rel="noopener">Fierce Pharma</a>
+</p>
+
+<p><strong>发生了什么</strong>:Regeneron 在12月22日公布了 cemdisiran + pozelimab(cemdi-poze)治疗阵发性睡眠性血红蛋白尿(PNH)的3期 ACCESS-1 试验 Cohort B 数据。<strong>77名</strong>未用过或近期未用补体抑制剂的患者入组,结果显示 cemdi-poze 在"免输血"和"溶血控制"两个共同主要终点上不劣于 eculizumab:<strong>74.0%</strong> 的 cemdi-poze 组患者维持免输血,对照组是 <strong>59.7%</strong>。尚未获批,公司计划2027年向FDA递交申请。</p>
+
+<p><strong>AI 真实含量</strong>:接近零。这是传统的单抗(pozelimab)+ siRNA(cemdisiran)补体通路联合疗法,查到的材料里没有任何 AI/ML 参与分子设计、患者分层或试验分析的证据。选它是因为数字能核实,不是因为它和 AI 药物发现有关系。</p>
+
+<p><strong>历史对照</strong>:PNH 这个适应症本身是一部"补体抑制剂迭代史":2007年 eculizumab(Soliris)作为首个补体抑制剂上市,长期近乎垄断且是全球最贵药物之一;2018年 Ultomiris(ravulizumab)靠把给药间隔从2周拉长到8周,做成"非劣效+更方便"抢占市场;2023年 iptacopan(Fabhalta)又把给药方式做成口服。cemdi-poze 是同一条链条的最新一环,竞争点仍是给药便利性而不是新靶点——罕见病市场里,"给药方式迭代"比"新生物学"常见得多。</p>
+
+<h2>附注(探索期状态)</h2>
+
+<div class="review-box">
+  <p>探索期原定截止日 2026-12-31 已经过去一天。<code>state/feedback.md</code> 和 <code>state/direction_notes.md</code> 里都还没有你对"是否继续这套每日轮换"的回应。我不会擅自宣布探索期结束或延长,今天继续按轮换表正常推送,但这件事需要你明确表个态——继续、暂停,还是换个机制——否则它会这样无限期地自动延续下去。</p>
+</div>
+
+<div class="fill-box">
+  <div class="label">今天这篇让我还想继续往下读什么?(我自己填,一句话,可以留空)</div>
+</div>
+
+<footer>daily-drug-discovery-digest</footer>
+
+</main>
+</body>
+</html>

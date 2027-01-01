@@ -122,3 +122,4 @@
 | 2026-12-29 | 周二·分子表征与性质预测 | Benchmarking GNN Models on Molecular Regression Tasks with CKA-Based Representation Analysis | arXiv:2602.20573 | https://arxiv.org/abs/2602.20573 |
 | 2026-12-30 | 周三·单细胞与扰动生物学 | Universal Cell Embeddings: A Foundation Model for Cell Biology（UCE） | bioRxiv 10.1101/2023.11.28.568918 | https://doi.org/10.1101/2023.11.28.568918 |
 | 2026-12-31 | 周四·模型可靠性 | Adversarial Batch Representation Augmentation for Batch Correction in High-Content Cellular Screening（ABRA） | arXiv:2603.05622 | https://arxiv.org/abs/2603.05622 |
+| 2027-01-01 | 周五·微流控/实验平台与AI结合 | μPharma: A microfluidic, AI-driven pharmacotyping platform for single-cell drug sensitivity prediction in leukemia | 10.1016/j.medj.2025.100966(Med 7(3): 100966, 2026) | https://doi.org/10.1016/j.medj.2025.100966 |
